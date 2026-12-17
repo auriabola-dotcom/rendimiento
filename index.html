@@ -25,6 +25,7 @@
   /* regla 17: el color de cada línea para su número, un poco más oscuro donde hace falta para leerse (contraste 4,5:1) */
   --t1: #1e74d5; --t2: #ca4b0b; --t3: #008269; --t4: #b03fb5; --tref: #3a3a3c; --tref2: #74747c;
   --up: #0a7d3e; --down: #d92d20;
+  --eje: #cfcfd3;  /* la línea del 0 de los gráficos; ejes y conectores de las visuales del 17-12 */
   --fuente: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -91,6 +92,13 @@ button { font-family: inherit; }
 .sube { background-color: color-mix(in srgb, var(--up) 12%, transparent); }
 .baja { background-color: color-mix(in srgb, var(--down) 12%, transparent); }
 .key { display: inline-block; width: 12px; height: 2.5px; border-radius: 2px; flex: none; }
+/* Visuales del 17-12: SVG al ancho real, sin cajas; encima, una frase con su número; texto con contraste de 4,5:1 */
+.vfrase { font-size: 13px; color: var(--ink2); margin: 24px 0 6px; }
+.vfrase b { font-weight: 600; color: var(--ink); }
+.vfrase b.up { color: var(--up); } .vfrase b.down { color: var(--down); }
+.viz svg { display: block; overflow: visible; }
+.viz text { font-variant-numeric: tabular-nums; }
+.vfalta { font-size: 12.5px; color: var(--ink2); margin: 24px 0 0; }
 
 /* Gráficos */
 .graficos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; margin-top: 32px; }
@@ -206,7 +214,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
   </footer>
 </main>
 
-<script id="datos" type="application/json">{"inicio":"2026-12-13","desde_texto":"14-12-2026","fechas":["2026-12-13","2026-12-14","2026-12-15","2026-12-16"],"series":{"bolsa":[100.0,98.768,99.049,99.964],"principales":[100.0,98.634,99.438,100.225],"tickets":[100.0,99.708,96.75,98.919],"moonshots":[100.0,98.986,97.873,98.581],"cripto":[100.0,92.232,95.633,98.953],"conjunto":[100.0,97.604,98.441,99.784],"nasdaq":[100.0,97.644,96.911,99.207],"sp500":[100.0,98.315,97.171,98.596]},"ts":["2026-12-14T16:12:40+01:00","2026-12-15T09:30:03+01:00","2026-12-16T09:30:03+01:00","2026-12-17T09:30:03+01:00"],"provisional":false,"base_texto":"tras el trasvase, 14-12 a las 16:12","actualizado":"17-12-2026 09:30","generado":"2026-12-17T09:30:37+01:00","foto_hora":"09:30","lectura_cripto":"2026-12-17","resumen":{"bolsa":{"inicio":-0.036000000000002697,"dia":0.9237851972256017,"mes":-0.036000000000002697,"desde":"2026-12-13"},"principales":{"inicio":0.22499999999998632,"dia":0.7914479374082184,"mes":0.22499999999998632,"desde":"2026-12-13"},"tickets":{"inicio":-1.0809999999999986,"dia":2.2418604651162743,"mes":-1.0809999999999986,"desde":"2026-12-13"},"moonshots":{"inicio":-1.4189999999999925,"dia":0.723386429352324,"mes":-1.4189999999999925,"desde":"2026-12-13"},"cripto":{"inicio":-1.046999999999998,"dia":3.4716049899093493,"mes":-1.046999999999998,"desde":"2026-12-13"},"conjunto":{"inicio":-0.21599999999999397,"dia":1.3642689529769214,"mes":-0.21599999999999397,"desde":"2026-12-13"},"nasdaq":{"inicio":-0.7930000000000104,"dia":2.3691840967485556,"mes":-0.7930000000000104,"desde":"2026-12-13"},"sp500":{"inicio":-1.4039999999999941,"dia":1.466486914820253,"mes":-1.4039999999999941,"desde":"2026-12-13"}},"pesos":{"bolsa":82.34873729855124,"cripto":17.651262701448758},"grupos":[{"id":"principales","nombre":"Principales","rend":{"inicio":0.22491674118869653,"dia":0.7913497350034104,"mes":0.22491674118869653,"desde":"2026-12-13"},"peso":82.35397173098447},{"id":"tickets","nombre":"Tickets","rend":{"inicio":-1.080772049544021,"dia":2.2423314715339426,"mes":-1.080772049544021,"desde":"2026-12-13"},"peso":9.626362712504433},{"id":"moonshots","nombre":"Moonshots","rend":{"inicio":-1.4190924501808033,"dia":0.7229193303797121,"mes":-1.4190924501808033,"desde":"2026-12-13"},"peso":8.019665556511102}],"redes":[],"euros":false,"vivo_db":"https://rendimiento-vivo-default-rtdb.europe-west1.firebasedatabase.app","demo":false}</script>
+<script id="datos" type="application/json">{"inicio":"2026-12-13","desde_texto":"14-12-2026","fechas":["2026-12-13","2026-12-14","2026-12-15","2026-12-16"],"series":{"bolsa":[100.0,98.768,99.049,99.964],"principales":[100.0,98.634,99.438,100.225],"tickets":[100.0,99.708,96.75,98.919],"moonshots":[100.0,98.986,97.873,98.581],"ap_principales":[100.0,98.878,99.538,100.185],"ap_tickets":[100.0,99.972,99.684,99.895],"ap_moonshots":[100.0,99.918,99.827,99.885],"cripto":[100.0,92.232,95.633,98.953],"conjunto":[100.0,97.604,98.441,99.784],"nasdaq":[100.0,97.644,96.911,99.207],"sp500":[100.0,98.315,97.171,98.596]},"ts":["2026-12-14T16:12:40+01:00","2026-12-15T09:30:03+01:00","2026-12-16T09:30:03+01:00","2026-12-17T09:30:03+01:00"],"provisional":false,"base_texto":"tras el trasvase, 14-12 a las 16:12","actualizado":"17-12-2026 13:22","generado":"2026-12-17T13:22:27+01:00","foto_hora":"09:30","lectura_cripto":"2026-12-17","resumen":{"bolsa":{"inicio":-0.036000000000002697,"dia":0.9237851972256017,"mes":-0.036000000000002697,"desde":"2026-12-13"},"principales":{"inicio":0.22499999999998632,"dia":0.7914479374082184,"mes":0.22499999999998632,"desde":"2026-12-13"},"tickets":{"inicio":-1.0809999999999986,"dia":2.2418604651162743,"mes":-1.0809999999999986,"desde":"2026-12-13"},"moonshots":{"inicio":-1.4189999999999925,"dia":0.723386429352324,"mes":-1.4189999999999925,"desde":"2026-12-13"},"cripto":{"inicio":-1.046999999999998,"dia":3.4716049899093493,"mes":-1.046999999999998,"desde":"2026-12-13"},"conjunto":{"inicio":-0.21599999999999397,"dia":1.3642689529769214,"mes":-0.21599999999999397,"desde":"2026-12-13"},"nasdaq":{"inicio":-0.7930000000000104,"dia":2.3691840967485556,"mes":-0.7930000000000104,"desde":"2026-12-13"},"sp500":{"inicio":-1.4039999999999941,"dia":1.466486914820253,"mes":-1.4039999999999941,"desde":"2026-12-13"}},"pesos":{"bolsa":82.34873729855124,"cripto":17.651262701448758},"grupos":[{"id":"principales","nombre":"Principales","rend":{"inicio":0.22491674118869653,"dia":0.7913497350034104,"mes":0.22491674118869653,"desde":"2026-12-13"},"peso":82.35397173098447},{"id":"tickets","nombre":"Tickets","rend":{"inicio":-1.080772049544021,"dia":2.2423314715339426,"mes":-1.080772049544021,"desde":"2026-12-13"},"peso":9.626362712504433},{"id":"moonshots","nombre":"Moonshots","rend":{"inicio":-1.4190924501808033,"dia":0.7229193303797121,"mes":-1.4190924501808033,"desde":"2026-12-13"},"peso":8.019665556511102}],"redes":[],"euros":false,"vivo_db":"https://rendimiento-vivo-default-rtdb.europe-west1.firebasedatabase.app","demo":false}</script>
 <script>
 // Parte de abajo: fotos oficiales (y, solo en la página privada, grupos y empresas). Solo %, nunca empresas en la pública.
 (function () {
@@ -358,13 +366,17 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
   const G3 = [["cripto", "Cripto", "var(--s4)"]];  // regla 19: su propio color, no el verde de Moonshots
   const FILAS = [["principales", "Principales"], ["tickets", "Tickets"], ["moonshots", "Moonshots"],
     ["nasdaq", "Nasdaq-100"], ["sp500", "S&P 500"], ["cripto", "Cripto"]];
+  // visual 1 (17-12; regla 20 de rendimiento.py): lo que lleva puesto cada grupo en el % de la bolsa, en puntos
+  const APG = [["principales", "Principales", "var(--s1)"], ["tickets", "Tickets", "var(--s2)"],
+    ["moonshots", "Moonshots", "var(--s3)"], ["otros", "Otros", "var(--ink3)"]];
+  const APK = APG.map(([g]) => "ap_" + g);
 
   // Fotos oficiales de la cuenta (las de la página): % desde el inicio en su hora.
   const SER = D.series || {};
   const oficiales = (D.ts || []).map((ts, i) => {
     if (!ts) return null;
     const v = {};
-    for (const k of CLAVES) if (SER[k] && SER[k][i] != null) v[k] = SER[k][i] - 100;
+    for (const k of CLAVES.concat(APK)) if (SER[k] && SER[k][i] != null) v[k] = SER[k][i] - 100;
     return { t: Date.parse(ts), v };
   }).filter(Boolean);
   const inicio = oficiales.length ? oficiales[0].t : null;
@@ -419,7 +431,12 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
       c.celdas[k] = { f, v };
     }
     bB.appendChild(subs);
-    const bR = el("div", { class: "bloque refs" }), cabR = el("div", { class: "bcab" });
+    c.apFrase = el("p", { class: "vfrase" });  // visual 1: de dónde sale el número
+    c.apCont = el("div", { class: "viz" });
+    c.apCont.addEventListener("pointerenter", () => { c.apEncima = true; });
+    c.apCont.addEventListener("pointerleave", () => { c.apEncima = false; });
+    bB.append(c.apFrase, c.apCont);
+    const bR =el("div", { class: "bloque refs" }), cabR = el("div", { class: "bcab" });
     cabR.append(el("span", { class: "btit" }, "Referencias"), el("span", { class: "bpeso" }, "con dividendos, en €"));
     bR.appendChild(cabR);
     for (const [k, nom, color, dash] of REF) {
@@ -470,7 +487,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
   }
   // el nivel depende de lo que de verdad hay que dibujar: nunca antes del inicio
   const nivel = (r) => NIVELES.find(([, , lim]) => Date.now() - Math.max(r.s, inicio || 0) <= lim);
-  const CERO = Object.fromEntries(CLAVES.map((k) => [k, 0]));
+  const CERO = Object.fromEntries(CLAVES.concat(APK).map((k) => [k, 0]));
 
   function mezcla(a, b) {  // une dos listas de puntos por hora; si dos están a menos de 90 s, gana la de b
     const out = a.filter((p) => !b.some((q) => Math.abs(q.t - p.t) < 90000)).concat(b);
@@ -516,7 +533,8 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
       for (const k of CLAVES) if (p.v[k] != null && b.v[k] != null) v[k] = ((100 + p.v[k]) / (100 + b.v[k]) - 1) * 100;
       return { t: p.t, v, a: p.v.a };
     });
-    return { r, pts: out, completo: r.base || b.t <= r.s + 120000 || c.periodo === "todo", desdeInicio: b.v === CERO };
+    return { r, pts: out, completo: r.base || b.t <= r.s + 120000 || c.periodo === "todo", desdeInicio: b.v === CERO,
+      b, u: vis[vis.length - 1] };  // b y u, en bruto: para la visual 1
   }
 
   // ---- números
@@ -562,6 +580,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
       const ce = c.celdas[k]; ce.f.hidden = u[k] == null;
       if (!ce.f.hidden) pon(c, ce.v, u[k], k, !forzar);
     }
+    if (forzar || !c.apEncima) aportes(c, sr);  // nunca con el dedo o el ratón encima
     for (const g of c.graficos) {
       if (g.activo && Date.now() - g.toque < 8000 && !forzar) continue;
       g.activo = false;
@@ -571,6 +590,66 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
   }
 
 
+
+  // ---- visual 1 (17-12): de dónde sale el número. Para el periodo, cada grupo pone (ap al final − ap al empezar) /
+  // (100 + % de la bolsa al empezar); los tres suman el % de la bolsa del periodo (regla 20 de rendimiento.py).
+  function aportes(c, sr) {
+    const b = sr.b, u = sr.u, n = sr.pts.length, f = c.apFrase;
+    f.textContent = ""; c.apCont.textContent = "";
+    const total = n ? sr.pts[n - 1].v.bolsa : null;
+    if (n < 2 || total == null || b.v.bolsa == null) return;
+    const partes = [];
+    for (const [g, nom, color] of APG) {
+      const k = "ap_" + g, vu = u.v[k];
+      let vb = b.v[k];
+      if (vb == null && g === "otros" && b.v.ap_principales != null) vb = 0;  // «otros» aún no existía al empezar
+      if (vu == null && g === "otros" && !vb) continue;                         // ni existe ahora
+      if (vu == null || vb == null) {
+        c.apCont.appendChild(el("p", { class: "vfalta" }, "Lo que pone cada grupo aún no tiene datos de este periodo."));
+        return;
+      }
+      partes.push({ nom, color, v: (vu - vb) / (100 + b.v.bolsa) * 100 });
+    }
+    const suma = partes.reduce((s, p) => s + p.v, 0);
+    if (Math.abs(suma - total) >= 0.01) {
+      console.warn("Visual 1 sin dibujar: los grupos suman " + suma.toFixed(4) + " y la bolsa " + total.toFixed(4));
+      return;
+    }
+    const nb = (x, t) => el("b", { class: cls(x) }, t);
+    const pu = (x) => signo(x) + num(Math.abs(x), 2);
+    f.append("De ", nb(total, pc(total)), ", ");
+    partes.forEach((p, i) => f.append(i ? (i === partes.length - 1 ? " y " : ", ") : "", p.nom + (i ? " " : " pone "), nb(p.v, pu(p.v))));
+    f.append(".");
+    cascada(c.apCont, total, partes);
+  }
+
+  function cascada(cont, total, partes) {  // cuatro filas: cada grupo empieza donde acabó el anterior; luego, tu bolsa
+    const filas = partes.concat([{ nom: "Tu bolsa", color: "var(--ink)", v: total, tot: true }]);
+    const W = Math.max(260, Math.floor(cont.clientWidth) || 520), rh = 26, top = 2, H = top + filas.length * rh + 18;
+    const x0 = W < 440 ? 84 : 104, x1 = W - (W < 440 ? 88 : 104);
+    let run = 0;
+    const seg = partes.map((p) => { const a = run; run += p.v; return [a, run]; });
+    seg.push([0, total]);
+    const ext = seg.flat(), lo = Math.min(0, ...ext), hi = Math.max(0, ...ext), pad = (hi - lo) * 0.06 || 0.1;
+    const X = (v) => x0 + (x1 - x0) * (v - lo + pad) / (hi - lo + 2 * pad);
+    const fondo = top + filas.length * rh;
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Lo que pone cada grupo en el % de tu bolsa: " +
+      partes.map((p) => p.nom + " " + signo(p.v) + num(Math.abs(p.v), 2) + " puntos").join(", ") + "; tu bolsa " + pc(total) + "." });
+    const txt = (at, t) => { const e = sv("text", at); e.textContent = t; svg.appendChild(e); };
+    svg.appendChild(sv("line", { x1: X(0), x2: X(0), y1: top, y2: fondo, stroke: "var(--eje)", "stroke-width": 1 }));
+    txt({ x: X(0), y: fondo + 13, "text-anchor": "middle", "font-size": 11, fill: "var(--ink2)" }, "0");
+    filas.forEach((f, i) => {
+      const y = top + i * rh + rh / 2, [a, b] = seg[i], xa = X(Math.min(a, b)), xb = X(Math.max(a, b));
+      if (f.tot) svg.appendChild(sv("line", { x1: 0, x2: W, y1: y - rh / 2, y2: y - rh / 2, stroke: "var(--hair)", "stroke-width": 1 }));
+      txt({ x: 0, y: y + 4, "font-size": 12, fill: "var(--ink)", "font-weight": f.tot ? 600 : 400 }, f.nom);
+      svg.appendChild(sv("rect", { x: xa, y: y - 4, width: Math.max(2, xb - xa), height: 8, rx: 2, fill: f.color }));
+      if (!f.tot && i < partes.length - 1) svg.appendChild(sv("line", { x1: X(b), x2: X(b), y1: y + 4, y2: y + rh - 4, stroke: "var(--eje)", "stroke-width": 1 }));
+      txt({ x: W, y: y + 4, "text-anchor": "end", "font-size": 12, "font-weight": f.tot ? 600 : 500,
+        fill: f.v >= 0.005 ? "var(--up)" : f.v <= -0.005 ? "var(--down)" : "var(--ink2)" },
+        f.tot ? pc(f.v) : signo(f.v) + num(Math.abs(f.v), 2) + " puntos");
+    });
+    cont.appendChild(svg);
+  }
 
   function estado(c) {
     const now = Date.now();
