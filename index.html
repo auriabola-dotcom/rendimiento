@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Rendimiento</title>
+<!-- vista previa al compartir el enlace (14-12): sin «de la cartera»; solo texto general, nunca datos -->
+<meta name="description" content="En directo, solo porcentajes. Frente al Nasdaq-100 y el S&amp;P 500.">
+<meta property="og:title" content="Rendimiento">
+<meta property="og:description" content="En directo, solo porcentajes. Frente al Nasdaq-100 y el S&amp;P 500.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0b0c'/%3E%3Cpath d='M7 21l6-6 5 4 7-8' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* 14-12: «sobre un fondo blanco […] bien simple todo, estilo minimalista, atractivo […] innovador, moderno».
+   Siempre claro (también con el móvil en modo oscuro). */
+:root {
+  color-scheme: light;
+  --bg: #ffffff; --ink: #0b0b0c; --ink2: #6e6e73; --ink3: #a1a1a6; --hair: #ededef; --soft: #f4f4f5;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #b03fb5; --ref: #3a3a3c; --ref2: #9a9aa0;
+  /* regla 17: el color de cada línea para su número, un poco más oscuro donde hace falta para leerse (contraste 4,5:1) */
+  --t1: #1e74d5; --t2: #ca4b0b; --t3: #008269; --t4: #b03fb5; --tref: #3a3a3c; --tref2: #74747c;
+  --up: #0a7d3e; --down: #d92d20;
+  --fuente: "Geist", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--fuente);
+  font-feature-settings: "tnum" 1; -webkit-font-smoothing: antialiased; }
+main { max-width: 1120px; margin: 0 auto; padding: 28px 24px 56px; }
+button { font-family: inherit; }
+
+/* Cabecera */
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+.marca { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.01em; }
+.marca svg { display: block; }
+.estado { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink2); }
+.estado b { color: var(--ink); font-weight: 500; }
+.punto { width: 7px; height: 7px; border-radius: 50%; background: var(--up); flex: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--up) 14%, transparent); }
+.en-pausa .punto { background: var(--ink3); box-shadow: 0 0 0 4px var(--soft); }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.en-pausa) .punto { animation: latido 2s ease-in-out infinite; }
+  .cambia { transition: background-color 0.9s ease; }
+}
+@keyframes latido { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.aviso { background: #fff7e0; color: #5c4300; border-radius: 12px; padding: 10px 14px; margin: 16px 0 0; font-weight: 500; }
+
+/* El número grande y los botones */
+.hero-fila { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 32px; flex-wrap: wrap; margin-top: 44px; }
+.eti { font-size: 13px; color: var(--ink2); }
+.eti b { color: var(--ink); font-weight: 500; }
+.big { font-size: clamp(64px, 12vw, 120px); font-weight: 300; letter-spacing: -0.055em; line-height: 0.92; margin: 14px 0 16px -0.04em;
+  border-radius: 14px; display: inline-block; padding-right: 6px; }
+.big .pc { font-size: 0.42em; letter-spacing: 0; margin-left: 0.12em; font-weight: 400; }
+.frente { display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; background: var(--soft); border-radius: 999px; padding: 5px 12px;
+  font-size: 13px; color: var(--ink2); }
+.chip b { font-weight: 600; }
+.seg { display: inline-flex; background: var(--soft); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; color: var(--ink2); font-size: 13px; font-weight: 500; padding: 7px 13px;
+  border-radius: 999px; cursor: pointer; min-width: 44px; min-height: 34px; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 2px 8px rgba(0,0,0,0.06); }
+.seg button:focus-visible { outline: 2px solid var(--s1); outline-offset: 1px; }
+
+/* Arriba, solo la bolsa (14-12: «no tengas en cuenta crypto para el total de arriba»): el número grande es la
+   bolsa; debajo, sus tres grupos y las referencias. La cripto va aparte, más abajo. */
+.desglose { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0 48px; margin: 44px 0 8px; }
+.bloque { border-top: 1px solid var(--ink); padding-top: 14px; }
+.bloque.refs { border-top-color: var(--hair); }
+.bcab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.btit { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.refs .btit { color: var(--ink2); }
+.bpeso { font-size: 12px; color: var(--ink3); white-space: nowrap; }
+.bval { font-size: 30px; font-weight: 400; letter-spacing: -0.03em; margin: 6px 0 2px; }
+.subs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; margin-top: 10px; }
+.vf .n { font-size: 12.5px; color: var(--ink2); display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.vf .v { font-size: 26px; font-weight: 400; letter-spacing: -0.03em; margin: 4px 0 2px; }
+.vf .h { font-size: 12px; color: var(--ink3); }
+.reflinea { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 8px 0; }
+.reflinea + .reflinea { border-top: 1px solid var(--hair); }
+.reflinea .n { font-size: 13px; color: var(--ink2); display: flex; align-items: center; gap: 7px; }
+.reflinea .v { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; }
+.v, .bval { border-radius: 6px; display: inline-block; padding: 0 3px; margin-left: -3px; }
+.up { color: var(--up); } .down { color: var(--down); }
+.sube { background-color: color-mix(in srgb, var(--up) 12%, transparent); }
+.baja { background-color: color-mix(in srgb, var(--down) 12%, transparent); }
+.key { display: inline-block; width: 12px; height: 2.5px; border-radius: 2px; flex: none; }
+
+/* Gráficos */
+.graficos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; margin-top: 32px; }
+.gtit { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); margin: 0 0 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--ink2); margin: 0 0 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.chart svg:focus { outline: none; }
+.chart svg:focus-visible { outline: 2px solid var(--s1); outline-offset: 4px; border-radius: 4px; }
+.tip { position: absolute; pointer-events: none; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px);
+  border: 1px solid var(--hair); border-radius: 12px; padding: 9px 12px; font-size: 12.5px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08); min-width: 150px; display: none; z-index: 2; }
+.tip .f { color: var(--ink2); margin-bottom: 5px; }
+.tip .row { display: flex; align-items: center; gap: 8px; white-space: nowrap; line-height: 1.6; }
+.tip .row b { font-weight: 600; min-width: 60px; }
+.tip .row span.n { color: var(--ink2); }
+.vacio { color: var(--ink3); padding: 40px 8px; text-align: center; font-size: 13px; }
+.nota { color: var(--ink3); font-size: 12.5px; margin: 20px 0 0; }
+/* La cripto, aparte y más abajo (14-12: «no la tengo tanto en cuenta») */
+.cripto-sec { margin-top: 56px; border-top: 1px solid var(--hair); padding-top: 16px; display: grid;
+  grid-template-columns: minmax(0, 210px) minmax(0, 1fr); gap: 12px 48px; align-items: start; }
+.cripto-sec .btit { color: var(--ink2); }
+.cripto-sec .csub { font-size: 12px; color: var(--ink3); margin-top: 4px; line-height: 1.5; }
+.cripto-sec .bval { font-size: 26px; }
+
+/* Abajo */
+.grupo-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.grupo-cab .r { font-size: 20px; font-weight: 500; }
+.grupo-cab .r .tri { font-size: 0.5em; vertical-align: 0.3em; }
+.grupo-cab .p { color: var(--ink2); font-size: 13px; }
+.grid-grupos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 24px; }
+.grid-grupos > section { border-top: 1px solid var(--hair); padding: 16px 0; }
+h2 { font-size: 17px; margin: 48px 0 4px; font-weight: 600; }
+h3 { font-size: 15px; margin: 0; font-weight: 600; }
+.sub { color: var(--ink2); margin: 0; font-size: 13px; }
+.tabla { width: 100%; overflow-x: auto; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th { text-align: right; color: var(--ink3); font-weight: 500; font-size: 12px; padding: 8px; border-bottom: 1px solid var(--hair); }
+td { text-align: right; padding: 8px; border-bottom: 1px solid var(--hair); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; }
+td:first-child { white-space: normal; }
+td .tk { font-weight: 600; } td .nm { color: var(--ink2); font-size: 12px; display: block; }
+tr:last-child td { border-bottom: none; }
+tr.fuera td { color: var(--ink2); }
+details.fotos { margin-top: 48px; border-top: 1px solid var(--hair); padding-top: 14px; }
+summary { cursor: pointer; color: var(--ink2); font-size: 13px; }
+summary:hover { color: var(--ink); }
+footer { margin-top: 40px; color: var(--ink3); font-size: 12px; line-height: 1.6; }
+footer ul { padding-left: 16px; margin: 6px 0 10px; }
+
+@media (max-width: 960px) {
+  .desglose { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .graficos { grid-template-columns: minmax(0, 1fr); }
+  .graficos > div + div { margin-top: 32px; }
+}
+@media (max-width: 560px) {
+  /* el título del número, siempre en dos líneas fijas (14-12: con «Todo» saltaba a dos y movía todo) */
+  .eti b { display: block; }
+  .eti .sep { display: none; }
+  .eti .desde { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  main { padding: 20px 16px 48px; }
+  .hero-fila { margin-top: 32px; }
+  .desglose { grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 32px; }
+  .bcab { flex-wrap: wrap; }
+  .bval { font-size: 26px; }
+  .subs { gap: 0 10px; }
+  .vf .v { font-size: 21px; }
+  .cripto-sec { grid-template-columns: minmax(0, 1fr); margin-top: 44px; }
+  .vf .n, .vf .h { font-size: 11.5px; }
+  .vf .h { white-space: nowrap; }
+  .reflinea .v { font-size: 16px; }
+  .reflinea .n { font-size: 12px; }
+  .frente { gap: 6px; }
+  .seg { width: 100%; justify-content: space-between; }
+  .seg button { flex: 1; padding: 7px 0; min-width: 0; }
+  .col-dia { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="marca">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0b0b0c"/><path d="M7 21l6-6 5 4 7-8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Rendimiento
+    </div>
+    <div class="estado" id="estado"></div>
+  </header>
+  <div id="aviso"></div>
+
+  <div id="panel"></div>
+
+  <section id="por-grupos" hidden>
+    <h2>Por grupos</h2>
+    <p class="sub" id="cierre-sub"></p>
+    <div class="grid-grupos" id="grupos"></div>
+  </section>
+
+  <details class="fotos" id="datos-tabla">
+    <summary>Fotos oficiales de la cuenta</summary>
+    <div class="tabla" id="tabla-dias"></div>
+  </details>
+
+  <footer>
+    <ul>
+      <li>Rendimiento por tiempo: lo que se mete o se saca (la cuota de cada mes, compras nuevas) no cuenta como ganancia ni como pérdida. Los dividendos sí cuentan. Cada cosa pesa lo que vale.</li>
+      <li>Bolsa: cada minuto, el valor de cada posición en la cuenta; entre medias, cada una se mueve al segundo con su precio de Yahoo. Cada 15 minutos, la foto completa de la cuenta (cantidades y dividendos), y cada mañana la foto oficial del cierre. Sus gráficos solo enseñan las horas de mercado: las noches, los fines de semana y los festivos se saltan, y cada línea se queda en su cierre. El de la cripto, las 24 horas.</li>
+      <li>Nasdaq-100 (QQQ) y S&amp;P 500 (SPY): con dividendos, pasados a euros. Solo son una referencia. «Puntos» es el % de tu bolsa menos el % del índice en el mismo periodo.</li>
+      <li>Cripto, aparte: la cripto en staking, con su saldo de cada mañana y el precio del momento. No entra en el número de arriba.</li>
+    </ul>
+    <span id="pie"></span> Página personal.
+  </footer>
+</main>
+
+<script id="datos" type="application/json">{"inicio":"2026-12-13","desde_texto":"14-12-2026","fechas":["2026-12-13","2026-12-14","2026-12-15","2026-12-16"],"series":{"bolsa":[100.0,98.768,99.049,99.964],"principales":[100.0,98.634,99.438,100.225],"tickets":[100.0,99.708,96.75,98.919],"moonshots":[100.0,98.986,97.873,98.581],"cripto":[100.0,92.232,95.633,98.953],"conjunto":[100.0,97.604,98.441,99.784],"nasdaq":[100.0,97.644,96.911,99.207],"sp500":[100.0,98.315,97.171,98.596]},"ts":["2026-12-14T16:12:40+01:00","2026-12-15T09:30:03+01:00","2026-12-16T09:30:03+01:00","2026-12-17T09:30:03+01:00"],"provisional":false,"base_texto":"tras el trasvase, 14-12 a las 16:12","actualizado":"17-12-2026 09:30","generado":"2026-12-17T09:30:37+01:00","foto_hora":"09:30","lectura_cripto":"2026-12-17","resumen":{"bolsa":{"inicio":-0.036000000000002697,"dia":0.9237851972256017,"mes":-0.036000000000002697,"desde":"2026-12-13"},"principales":{"inicio":0.22499999999998632,"dia":0.7914479374082184,"mes":0.22499999999998632,"desde":"2026-12-13"},"tickets":{"inicio":-1.0809999999999986,"dia":2.2418604651162743,"mes":-1.0809999999999986,"desde":"2026-12-13"},"moonshots":{"inicio":-1.4189999999999925,"dia":0.723386429352324,"mes":-1.4189999999999925,"desde":"2026-12-13"},"cripto":{"inicio":-1.046999999999998,"dia":3.4716049899093493,"mes":-1.046999999999998,"desde":"2026-12-13"},"conjunto":{"inicio":-0.21599999999999397,"dia":1.3642689529769214,"mes":-0.21599999999999397,"desde":"2026-12-13"},"nasdaq":{"inicio":-0.7930000000000104,"dia":2.3691840967485556,"mes":-0.7930000000000104,"desde":"2026-12-13"},"sp500":{"inicio":-1.4039999999999941,"dia":1.466486914820253,"mes":-1.4039999999999941,"desde":"2026-12-13"}},"pesos":{"bolsa":82.34873729855124,"cripto":17.651262701448758},"grupos":[{"id":"principales","nombre":"Principales","rend":{"inicio":0.22491674118869653,"dia":0.7913497350034104,"mes":0.22491674118869653,"desde":"2026-12-13"},"peso":82.35397173098447},{"id":"tickets","nombre":"Tickets","rend":{"inicio":-1.080772049544021,"dia":2.2423314715339426,"mes":-1.080772049544021,"desde":"2026-12-13"},"peso":9.626362712504433},{"id":"moonshots","nombre":"Moonshots","rend":{"inicio":-1.4190924501808033,"dia":0.7229193303797121,"mes":-1.4190924501808033,"desde":"2026-12-13"},"peso":8.019665556511102}],"redes":[],"euros":false,"vivo_db":"https://rendimiento-vivo-default-rtdb.europe-west1.firebasedatabase.app","demo":false}</script>
+<script>
+// Parte de abajo: fotos oficiales (y, solo en la página privada, grupos y empresas). Solo %, nunca empresas en la pública.
+(function () {
+  "use strict";
+  const D = JSON.parse(document.getElementById("datos").textContent);
+  const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, text) => {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  };
+  const num = (x, d) => x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = (x, d = 2) => x == null || isNaN(x) ? "—" : (x >= 0.5 * 10 ** -d ? "+" : x <= -0.5 * 10 ** -d ? "−" : "") + num(Math.abs(x), d) + " %";
+  const eur = (x) => x == null ? "—" : num(x, 0) + " €";
+  const eurS = (x) => x == null ? "—" : (x > 0.5 ? "+" : x < -0.5 ? "−" : "") + num(Math.abs(x), 0) + " €";
+  const fechaES = (f) => { const [y, m, d] = f.split("-"); return d + "-" + m + "-" + y; };
+
+  function delta(x, d = 2) {
+    const cls = x == null ? "" : x >= 0.005 ? "up" : x <= -0.005 ? "down" : "";
+    const s = el("span", { class: cls });
+    if (cls) s.appendChild(el("span", { class: "tri " + cls, "aria-hidden": "true" }, cls === "up" ? "▲ " : "▼ "));
+    s.appendChild(document.createTextNode(pct(x, d)));
+    return s;
+  }
+  const R = D.resumen || {};
+  const S = D.series || {};
+  const n = D.fechas.length;
+
+  $("pie").textContent = "Solo porcentajes. Página generada el " + D.actualizado + ".";
+  if (D.demo) $("aviso").appendChild(el("p", { class: "aviso" }, "Vista de prueba con datos inventados: no son tus números."));
+  // 14-12: «por qué me das esto, si lo puedo ver en la gráfica»: en la pública no sale; solo en la privada,
+  // que lleva la tabla de cada empresa.
+  $("por-grupos").hidden = !D.grupos.some((g) => g.tickers);
+  $("cierre-sub").textContent = "Desde el inicio, con la foto de la cuenta " + (D.provisional
+    ? "de hoy a las " + D.foto_hora + " (provisional: mañana por la mañana se cambia por la del cierre)."
+    : "del cierre del " + fechaES(D.fechas[n - 1]) + ".");
+
+  function tablaFilas(filas, primera, vacio = "aún no") {
+    const wrap = el("div", { class: "tabla" });
+    const t = el("table");
+    const th = el("tr");
+    th.appendChild(el("th", null, primera));
+    th.appendChild(el("th", null, "Peso"));
+    th.appendChild(el("th", null, "Desde el inicio"));
+    th.appendChild(el("th", { class: "col-dia" }, "Último día"));
+    if (D.euros) { th.appendChild(el("th", null, "Valor")); th.appendChild(el("th", null, "Ganancia")); }
+    const thead = el("thead"); thead.appendChild(th); t.appendChild(thead);
+    const tb = el("tbody");
+    for (const f of filas) {
+      const tr = el("tr", f.tiene ? null : { class: "fuera" });
+      const td0 = el("td");
+      td0.appendChild(el("span", { class: "tk" }, f.tk));
+      if (f.nombre && f.nombre !== f.tk) td0.appendChild(el("span", { class: "nm" }, f.nombre));
+      tr.appendChild(td0);
+      tr.appendChild(el("td", null, f.tiene ? num(f.peso, 0) + " %" : vacio));
+      const a = el("td"); a.appendChild(delta(f.rend.inicio)); tr.appendChild(a);
+      const b = el("td", { class: "col-dia" }); b.appendChild(delta(f.rend.dia)); tr.appendChild(b);
+      if (D.euros) { tr.appendChild(el("td", null, eur(f.valor))); tr.appendChild(el("td", null, eurS(f.ganancia))); }
+      tb.appendChild(tr);
+    }
+    t.appendChild(tb); wrap.appendChild(t);
+    return wrap;
+  }
+  for (const g of D.grupos) {
+    const c = el("section");
+    const cab = el("div", { class: "grupo-cab" });
+    const izq = el("div");
+    izq.appendChild(el("h3", null, g.nombre));
+    izq.appendChild(el("div", { class: "p" }, num(g.peso, 0) + " % de la bolsa" + (g.rend.desde && g.rend.desde !== D.inicio ? " · desde el " + fechaES(g.rend.desde) : "") +
+      (D.euros ? " · " + eur(g.valor) + " · " + eurS(g.ganancia) : "")));
+    cab.appendChild(izq);
+    const r = el("div", { class: "r" }); r.appendChild(delta(g.rend.inicio)); cab.appendChild(r);
+    c.appendChild(cab);
+    if (!g.tickers) {
+      // página pública: sin empresas (regla 6)
+    } else if (g.id === "otros") {
+      const det = el("details");
+      det.appendChild(el("summary", null, "Ver las " + g.tickers.length + " empresas"));
+      det.appendChild(tablaFilas(g.tickers, "Empresa", "vendida"));
+      c.appendChild(det);
+    } else c.appendChild(tablaFilas(g.tickers, "Empresa"));
+    if (g.id === "otros" && g.tickers) c.appendChild(el("p", { class: "nota" }, "Lo que había antes del plan nuevo: se vendió el 14-12. Cuenta en la bolsa solo hasta su venta."));
+    $("grupos").appendChild(c);
+  }
+  if (R.cripto) {
+    const c = el("section");
+    const cab = el("div", { class: "grupo-cab" });
+    const izq = el("div");
+    izq.appendChild(el("h3", null, "Cripto en staking"));
+    izq.appendChild(el("div", { class: "p" }, num(D.pesos.cripto, 0) + " % del total" + (D.lectura_cripto ? " · lectura del " + fechaES(D.lectura_cripto) : "") +
+      (D.euros && D.valores ? " · " + eur(D.valores.cripto) + " · " + eurS(D.valores.ganancia_cripto) : "")));
+    cab.appendChild(izq);
+    const r = el("div", { class: "r" }); r.appendChild(delta((R.cripto || {}).inicio)); cab.appendChild(r);
+    c.appendChild(cab);
+    if (D.redes && D.redes.length) c.appendChild(tablaFilas(D.redes, "Red"));
+    $("grupos").appendChild(c);
+  }
+
+  // Las fotos oficiales de la cuenta una a una
+  const cols = [["bolsa", "Bolsa"], ["principales", "Principales"], ["tickets", "Tickets"], ["moonshots", "Moonshots"],
+    ["nasdaq", "Nasdaq-100"], ["sp500", "S&P 500"], ["cripto", "Cripto"]].filter(([k]) => S[k]);
+  const t = el("table"), hr = el("tr");
+  hr.appendChild(el("th", null, "Foto"));
+  for (const [, nom] of cols) hr.appendChild(el("th", null, nom));
+  const th = el("thead"); th.appendChild(hr); t.appendChild(th);
+  const tb = el("tbody");
+  for (let i = n - 1; i >= 0; i--) {
+    const tr = el("tr");
+    const ts = D.ts && D.ts[i] ? new Date(D.ts[i]) : null;
+    tr.appendChild(el("td", null, i === 0 && D.base_texto ? "Inicio" : ts
+      ? ts.getDate() + " " + MESES[ts.getMonth()] + " " + ts.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })
+      : fechaES(D.fechas[i])));
+    for (const [k] of cols) { const v = S[k][i]; tr.appendChild(el("td", null, v == null ? "—" : pct(v - 100))); }
+    tb.appendChild(tr);
+  }
+  t.appendChild(tb); $("tabla-dias").appendChild(t);
+})();
+
+// En directo (14-12): una sola columna con botones de periodo (desde el 16-12, por defecto «1D» y «Todo» al final). Las cantidades y el valor
+// de cada posición son los de la cuenta (cada minuto) y se mueven al segundo con Yahoo (en_vivo.py, regla 4). Solo
+// porcentajes: de Firebase llegan /vivo/ahora (al momento) y el historial por periodos (/vivo/y/{m,q,h,s}). Sin
+// Firebase (página privada en local, demo), se dibujan las fotos oficiales. Nunca empresas.
+(() => {
+  "use strict";
+  const D = JSON.parse(document.getElementById("datos").textContent);
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, attrs, text) => { const e = document.createElement(tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const NS = "http://www.w3.org/2000/svg";
+  const sv = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+  const num = (x, d) => x.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const signo = (x, d = 2) => x >= 0.5 * 10 ** -d ? "+" : x <= -0.5 * 10 ** -d ? "−" : "";
+  const pc = (x, d = 2) => x == null || isNaN(x) ? "—" : signo(x, d) + num(Math.abs(x), d) + " %";
+  const cls = (x) => x == null ? "" : x >= 0.005 ? "up" : x <= -0.005 ? "down" : "";
+  const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const hhmm = (t) => new Date(t).toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
+  const dia = (t) => { const d = new Date(t); return d.getDate() + " " + MESES[d.getMonth()]; };
+  const DIA = 864e5;
+  const DB = D.vivo_db && !D.demo && typeof EventSource !== "undefined" ? D.vivo_db.replace(/\/$/, "") : null;
+  const CLAVES = ["conjunto", "bolsa", "cripto", "principales", "tickets", "moonshots", "nasdaq", "sp500"];
+  // nivel del historial, paso en segundos y periodo más largo para el que se usa (en_vivo.py, regla 7)
+  const NIVELES = [["m", 60, 2.5 * DIA], ["q", 900, 9 * DIA], ["h", 3600, 35 * DIA], ["s", 21600, Infinity]];
+  const PERIODOS = [["1d", "1D"], ["1s", "1S"], ["1m", "1M"], ["6m", "6M"], ["1a", "1A"], ["todo", "Todo"]];  // regla 19
+  const DIAS = { "1s": [7, "7 días"], "1m": [30, "30 días"], "6m": [182, "6 meses"], "1a": [365, "12 meses"] };
+  const G1 = [["bolsa", "Tu bolsa", "var(--s1)"]];
+  const G2 = [["principales", "Principales", "var(--s1)"], ["tickets", "Tickets", "var(--s2)"], ["moonshots", "Moonshots", "var(--s3)"]];
+  const REF = [["nasdaq", "Nasdaq-100", "var(--ref)", ""], ["sp500", "S&P 500", "var(--ref2)", "4 4"]];
+  const G3 = [["cripto", "Cripto", "var(--s4)"]];  // regla 19: su propio color, no el verde de Moonshots
+  const FILAS = [["principales", "Principales"], ["tickets", "Tickets"], ["moonshots", "Moonshots"],
+    ["nasdaq", "Nasdaq-100"], ["sp500", "S&P 500"], ["cripto", "Cripto"]];
+
+  // Fotos oficiales de la cuenta (las de la página): % desde el inicio en su hora.
+  const SER = D.series || {};
+  const oficiales = (D.ts || []).map((ts, i) => {
+    if (!ts) return null;
+    const v = {};
+    for (const k of CLAVES) if (SER[k] && SER[k][i] != null) v[k] = SER[k][i] - 100;
+    return { t: Date.parse(ts), v };
+  }).filter(Boolean);
+  const inicio = oficiales.length ? oficiales[0].t : null;
+  let ahora = null;
+
+  function clave(nom, color, dash) {
+    const s = el("span"), k = el("span", { class: "key" });
+    k.style.background = dash ? `repeating-linear-gradient(90deg, ${color} 0 4px, transparent 4px 7px)` : color;
+    s.append(k, document.createTextNode(nom));
+    return s;
+  }
+
+  function hazColumna(cfg) {
+    const c = Object.assign({ periodo: cfg.defecto, cache: {}, pend: {}, tail: null, antes: {} }, cfg);
+    const panel = el("section", { "aria-label": cfg.titulo });
+    // estado, en la cabecera
+    c.estado = el("b", null, cfg.titulo); c.hora = el("span");
+    $("estado").append(el("span", { class: "punto", "aria-hidden": "true" }), c.estado, c.hora);
+    // número grande + botones
+    const fila = el("div", { class: "hero-fila" });
+    const hero = el("div");
+    const eti = el("div", { class: "eti" });
+    c.desde = el("span", { class: "desde" });
+    eti.append(el("b", null, "Tu bolsa"), el("span", { class: "sep" }, " · "), c.desde);
+    c.big = el("div", { class: "big cambia" });
+    c.frente = el("div", { class: "frente" });
+    hero.append(eti, c.big, c.frente);
+    const per = el("div", { class: "seg", role: "group", "aria-label": "Periodo" });
+    c.botones = {};
+    for (const [p, nom] of PERIODOS) {
+      const b = el("button", { type: "button", "aria-pressed": String(p === c.periodo) }, nom);
+      b.addEventListener("click", () => {
+        c.periodo = p;
+        for (const q in c.botones) c.botones[q].setAttribute("aria-pressed", String(q === p));
+        necesita(c); pinta(c, true);
+      });
+      per.appendChild(b); c.botones[p] = b;
+    }
+    fila.append(hero, per);
+    // debajo del número: los tres grupos de la bolsa y sus referencias (la cripto va aparte, más abajo)
+    const filas = el("div", { class: "desglose" });
+    c.celdas = {};
+    const pesos = {};  // lo que pesa cada cosa en la última foto de la cuenta
+    for (const g of D.grupos || []) if (g.peso > 0) pesos[g.id] = num(g.peso, 0) + " % de la bolsa";
+    const bB = el("div", { class: "bloque bolsa" }), cabB = el("div", { class: "bcab" });
+    cabB.append(el("span", { class: "btit" }, "Dentro de la bolsa"));
+    bB.appendChild(cabB);
+    const subs = el("div", { class: "subs" });
+    for (const [k, nom] of [["principales", "Principales"], ["tickets", "Tickets"], ["moonshots", "Moonshots"]]) {
+      const f = el("div", { class: "vf" }), v = el("div", { class: "v cambia" });
+      f.append(el("div", { class: "n" }, nom), v, el("div", { class: "h" }, pesos[k] || "")); subs.appendChild(f);
+      c.celdas[k] = { f, v };
+    }
+    bB.appendChild(subs);
+    const bR = el("div", { class: "bloque refs" }), cabR = el("div", { class: "bcab" });
+    cabR.append(el("span", { class: "btit" }, "Referencias"), el("span", { class: "bpeso" }, "con dividendos, en €"));
+    bR.appendChild(cabR);
+    for (const [k, nom, color, dash] of REF) {
+      const f = el("div", { class: "reflinea" }), nn = el("div", { class: "n" }), v = el("div", { class: "v cambia" });
+      nn.append(clave("", color, dash).firstChild, document.createTextNode(nom));
+      f.append(nn, v); bR.appendChild(f); c.celdas[k] = { f, v };
+    }
+    filas.append(bB, bR);
+    // los dos gráficos
+    const graf = el("div", { class: "graficos" });
+    c.graficos = [[G1, "Tu bolsa y los índices"], [G2, "Dentro de la bolsa"]].map(([defs, tit], i) => {
+      const ley = el("div", { class: "legend" });
+      for (const [, nom, color, dash] of defs.concat(REF)) ley.appendChild(clave(nom, color, dash));
+      const cont = el("div", { class: "chart" });
+      const caja = el("div");
+      caja.append(el("p", { class: "gtit" }, tit), ley, cont);
+      graf.appendChild(caja);
+      return { defs: defs.concat(REF), cont, activo: false, toque: 0, id: "g" + i, sesiones: true };
+    });
+    c.nota = el("p", { class: "nota" });
+    // la cripto, aparte: su % del mismo periodo y un gráfico pequeño solo con ella
+    const cs = el("div", { class: "cripto-sec" }), ci = el("div"), cabC = el("div", { class: "bcab" });
+    cabC.append(el("span", { class: "btit" }, "Cripto, aparte"));
+    const vC = el("div", { class: "bval cambia" });
+    ci.append(cabC, vC, el("div", { class: "csub" }, (D.pesos ? num(D.pesos.cripto, 0) + " % de todo lo invertido. " : "") +
+      "No entra en el número de arriba."));
+    c.celdas.cripto = { f: vC, v: vC };
+    const contC = el("div", { class: "chart" });
+    cs.append(ci, contC);
+    c.graficos.push({ defs: G3, cont: contC, activo: false, toque: 0, id: "g2", bajo: true });
+    panel.append(fila, filas, graf, c.nota, cs);
+    c.card = panel;
+    return c;
+  }
+
+  // ---- datos de cada periodo
+  function rango(c) {
+    const now = Date.now();
+    if (c.periodo === "todo") return { s: inicio || 0, texto: D.base_texto ? "desde el " + D.base_texto.replace(/^tras el /, "") : "desde el inicio" };
+    if (c.periodo === "1d") {
+      if (ahora && ahora.ref_t && ahora.ref_desde) return { s: ahora.ref_t, base: ahora.ref_desde,
+        texto: ahora.cierre ? "sesión del " + dia(ahora.cierre.t) + ", ya cerrada" : "hoy, desde " + ahora.ref };
+      const o = oficiales[Math.max(0, oficiales.length - 2)];
+      return { s: o ? o.t : now - DIA, texto: "desde la foto del " + (o ? dia(o.t) : "día anterior") };
+    }
+    const [d, txt] = DIAS[c.periodo];
+    return { s: now - d * DIA, texto: "últimos " + txt };
+  }
+  // el nivel depende de lo que de verdad hay que dibujar: nunca antes del inicio
+  const nivel = (r) => NIVELES.find(([, , lim]) => Date.now() - Math.max(r.s, inicio || 0) <= lim);
+  const CERO = Object.fromEntries(CLAVES.map((k) => [k, 0]));
+
+  function mezcla(a, b) {  // une dos listas de puntos por hora; si dos están a menos de 90 s, gana la de b
+    const out = a.filter((p) => !b.some((q) => Math.abs(q.t - p.t) < 90000)).concat(b);
+    return out.sort((x, y) => x.t - y.t);
+  }
+
+  function necesita(c) {
+    if (!DB) return;
+    const r = rango(c), [nv, paso] = nivel(r);
+    const desde = Math.floor(Math.max(r.s, inicio || 0) / 1000) - paso;
+    if ((c.cache[nv] && c.cache[nv].desde <= desde) || c.pend[nv]) return;
+    c.pend[nv] = true;
+    const url = `${DB}/vivo/${c.col}/${nv}.json?orderBy=${encodeURIComponent('"$key"')}&startAt=${encodeURIComponent('"t' + desde + '"')}`;
+    fetch(url, { cache: "no-store" }).then((r) => r.ok ? r.json() : null).then((obj) => {
+      const pts = Object.entries(obj || {}).filter(([k, v]) => /^t\d+$/.test(k) && v && typeof v === "object")
+        .map(([k, v]) => ({ t: Number(k.slice(1)) * 1000, v })).sort((a, b) => a.t - b.t);
+      const viejo = c.cache[nv];
+      c.cache[nv] = { desde: viejo ? Math.min(desde, viejo.desde) : desde, paso, pts: mezcla(viejo ? viejo.pts : [], pts) };
+      pinta(c, true);
+    }).catch(() => {}).finally(() => { c.pend[nv] = false; });
+  }
+
+  function empuja(c) {  // el dato en directo pasa al historial de la página cuando toca un punto nuevo
+    if (!c.tail) return;
+    for (const nv in c.cache) {
+      const h = c.cache[nv], ult = h.pts[h.pts.length - 1], ms = h.paso * 1000;
+      if (!ult || c.tail.t - ult.t >= ms) h.pts.push({ t: Math.floor(c.tail.t / ms) * ms, v: c.tail.v });
+    }
+  }
+
+  function serie(c) {
+    const r = rango(c), [nv] = nivel(r);
+    let pts = !DB ? oficiales.slice() : c.cache[nv] ? c.cache[nv].pts.slice() : [];
+    if (c.tail && (!pts.length || c.tail.t > pts[pts.length - 1].t)) pts.push(c.tail);
+    if (!pts.length) return { r, pts: [] };
+    let b = null;
+    if (r.base) b = { t: r.s, v: r.base };
+    else if (inicio && r.s <= inicio) b = { t: inicio, v: CERO };  // el periodo empieza antes del inicio: desde el inicio
+    else { for (const p of pts) { if (p.t <= r.s) b = p; else break; } if (!b) b = pts[0]; }
+    const vis = [b].concat(pts.filter((p) => p.t > b.t && p.t >= r.s));
+    const out = vis.map((p) => {
+      const v = {};
+      for (const k of CLAVES) if (p.v[k] != null && b.v[k] != null) v[k] = ((100 + p.v[k]) / (100 + b.v[k]) - 1) * 100;
+      return { t: p.t, v, a: p.v.a };
+    });
+    return { r, pts: out, completo: r.base || b.t <= r.s + 120000 || c.periodo === "todo", desdeInicio: b.v === CERO };
+  }
+
+  // ---- números
+  function destella(c, nodo, x, k, destello) {
+    const a = c.antes[k];
+    if (destello && a != null && x != null && Math.abs(x - a) >= 0.005) {
+      nodo.classList.remove("sube", "baja"); void nodo.offsetWidth;
+      nodo.classList.add(x > a ? "sube" : "baja");
+      setTimeout(() => nodo.classList.remove("sube", "baja"), 700);
+    }
+    c.antes[k] = x;
+  }
+  function pon(c, nodo, x, k, destello) {
+    nodo.textContent = pc(x);
+    nodo.classList.remove("up", "down"); const cl = cls(x); if (cl) nodo.classList.add(cl);
+    destella(c, nodo, x, k, destello);
+  }
+  function ponGrande(c, x, destello) {
+    const nodo = c.big;
+    nodo.textContent = x == null ? "—" : signo(x) + num(Math.abs(x), 2);
+    if (x != null) nodo.appendChild(el("span", { class: "pc" }, "%"));
+    nodo.classList.remove("up", "down"); const cl = cls(x); if (cl) nodo.classList.add(cl);
+    destella(c, nodo, x, "big", destello);
+  }
+  function chip(texto, x) {
+    const s = el("span", { class: "chip" }, texto);
+    const b = el("b", { class: cls(x) });
+    b.textContent = x == null ? "—" : signo(x) + num(Math.abs(x), 2) + " puntos";
+    s.appendChild(b);
+    return s;
+  }
+
+  function pinta(c, forzar) {
+    const sr = serie(c), u = sr.pts.length ? sr.pts[sr.pts.length - 1].v : {};
+    c.desde.textContent = sr.r.texto + (sr.pts.length && !sr.completo ? " · hay datos desde el " + dia(sr.pts[0].t) : "");
+    ponGrande(c, u.bolsa, !forzar);
+    c.frente.textContent = "";
+    if (u.bolsa != null && (u.nasdaq != null || u.sp500 != null)) {
+      c.frente.append(chip("vs Nasdaq-100", u.nasdaq == null ? null : u.bolsa - u.nasdaq),
+        chip("vs S&P 500", u.sp500 == null ? null : u.bolsa - u.sp500));
+    }
+    for (const [k] of FILAS) {
+      const ce = c.celdas[k]; ce.f.hidden = u[k] == null;
+      if (!ce.f.hidden) pon(c, ce.v, u[k], k, !forzar);
+    }
+    for (const g of c.graficos) {
+      if (g.activo && Date.now() - g.toque < 8000 && !forzar) continue;
+      g.activo = false;
+      dibuja(g, g.sesiones && DB ? soloSesion(sr.pts) : sr.pts);
+    }
+    estado(c);
+  }
+
+
+
+  function estado(c) {
+    const now = Date.now();
+    if (!DB) {
+      const ult = oficiales.length ? oficiales[oficiales.length - 1].t : null;
+      document.body.classList.add("en-pausa");
+      c.estado.textContent = "Fotos de la cuenta";
+      c.hora.textContent = ult ? "última de las " + hhmm(ult) : "";
+      c.nota.textContent = "Sin directo en esta vista: solo las fotos guardadas.";
+      return;
+    }
+    const vivo = ahora && now - ahora.t < 90000;
+    const t2 = ahora && ahora.cuenta ? ahora.cuenta.t : null;
+    document.body.classList.toggle("en-pausa", !vivo);
+    c.estado.textContent = vivo ? "En directo" : "En pausa";
+    c.hora.textContent = ahora ? (vivo ? "" : "último dato ") + new Date(ahora.t).toLocaleTimeString("es-ES") +
+      (t2 ? " · posiciones " + hhmm(t2) : "") : "";
+    c.nota.textContent = (ahora && !vivo ? "El portátil que hace los cálculos no está enviando datos. " : "") +
+      (ahora && ahora.cierre ? "Bolsa de EE. UU. cerrada: arriba se queda en el cierre del " + dia(ahora.cierre.t) + " (" +
+        hhmm(ahora.cierre.t) + "), sin premarket ni after-market. La cripto, abajo, sigue en directo. " : "") +
+      "Cada minuto, el valor de cada posición en la cuenta; entre medias, se mueve al segundo con Yahoo.";
+  }
+
+  // ---- sesiones (regla 16): los gráficos de la bolsa, solo con las horas de mercado
+  const FNY = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  function abierta(p) {  // la marca «a» del directo; sin ella, el reloj de Nueva York (9:30-16:00, de lunes a viernes)
+    if (p.a != null) return p.a === 1;
+    const o = {};
+    for (const x of FNY.formatToParts(new Date(p.t))) o[x.type] = x.value;
+    const min = Number(o.hour) * 60 + Number(o.minute);
+    return o.weekday !== "Sat" && o.weekday !== "Sun" && min >= 570 && min < 960;
+  }
+  function soloSesion(pts) {  // el primero, los de sesión y el primero cerrado tras cada sesión (el cierre)
+    const out = pts.filter((p, i) => i === 0 || abierta(p) || abierta(pts[i - 1]));
+    const u = pts[pts.length - 1], k = out[out.length - 1];
+    if (out.length > 1 && u && k !== u && !abierta(u) && !abierta(k)) out[out.length - 1] = { t: k.t, v: u.v, a: k.a };
+    return out;
+  }
+  // fin sesiones
+
+  // ---- gráfico de líneas con etiquetas al final y lectura al pasar el dedo
+  function paso(r) { for (const p of [0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100]) if (r / p <= 4) return p; return 200; }
+  function dibuja(g, pts) {
+    const cont = g.cont;
+    cont.textContent = "";
+    const ser = g.defs.filter(([k]) => pts.some((p) => p.v[k] != null));
+    if (pts.length < 2 || !ser.length) { cont.appendChild(el("div", { class: "vacio" }, "Aún no hay datos para dibujar este periodo.")); return; }
+    const W = Math.max(280, cont.clientWidth || 520), H = g.bajo ? (W < 520 ? 150 : 170) : W < 520 ? 220 : 260;
+    const m = { l: 44, r: 64, t: 12, b: 26 };
+    const P = g.sesiones && DB ? pts.map((_, i) => i) : pts.map((p) => p.t);  // regla 16: en la bolsa, el eje va por puntos
+    const t0 = P[0], t1 = P[P.length - 1], span = Math.max(1, t1 - t0), tspan = pts[pts.length - 1].t - pts[0].t;
+    let lo = 0, hi = 0;
+    for (const p of pts) for (const [k] of ser) { const v = p.v[k]; if (v != null) { if (v < lo) lo = v; if (v > hi) hi = v; } }
+    if (hi - lo < 0.2) { const mid = (hi + lo) / 2; lo = mid - 0.1; hi = mid + 0.1; }
+    const st = paso(hi - lo);
+    lo = Math.floor(lo / st + 1e-9) * st; hi = Math.ceil(hi / st - 1e-9) * st;
+    const X = (t) => m.l + (W - m.l - m.r) * (t - t0) / span;
+    const Y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", tabindex: "0" });
+    const dec = st < 0.1 ? 2 : st < 1 ? 1 : 0;
+    for (let i = 0; lo + i * st <= hi + 1e-9; i++) {
+      const v = lo + i * st, yy = Y(v), cero = Math.abs(v) < 1e-9;
+      svg.appendChild(sv("line", { x1: m.l, x2: W - m.r, y1: yy, y2: yy, stroke: cero ? "#cfcfd3" : "var(--hair)", "stroke-width": 1,
+        "stroke-dasharray": cero ? "" : "2 4" }));
+      const t = sv("text", { x: m.l - 10, y: yy + 4, "text-anchor": "end", "font-size": 11, fill: "var(--ink3)" });
+      t.textContent = cero ? "0 %" : (v > 0 ? "+" : "−") + num(Math.abs(v), dec) + " %";
+      svg.appendChild(t);
+    }
+    const mismoDia = new Date(pts[0].t).toDateString() === new Date(pts[pts.length - 1].t).toDateString();
+    const nt = W < 520 ? 3 : 4;
+    for (let i = 0; i < nt; i++) {
+      const j = Math.round((pts.length - 1) * i / (nt - 1));
+      const x = g.sesiones && DB ? P[j] : t0 + span * i / (nt - 1), t = g.sesiones && DB ? pts[j].t : x;
+      const tx = sv("text", { x: X(x), y: H - 6, "text-anchor": i === 0 ? "start" : i === nt - 1 ? "end" : "middle", "font-size": 11, fill: "var(--ink3)" });
+      tx.textContent = mismoDia ? hhmm(t) : tspan <= 3 * DIA ? dia(t) + " " + hhmm(t) : dia(t);
+      svg.appendChild(tx);
+    }
+    if (g.sesiones && DB) {  // una raya muy suave donde empieza cada sesión (si son pocas)
+      const cortes = [];
+      for (let i = 2; i < pts.length; i++) if (!abierta(pts[i - 1]) && abierta(pts[i])) cortes.push(i - 1);
+      if (cortes.length <= 12) for (const i of cortes) svg.appendChild(sv("line", { x1: X(P[i]), x2: X(P[i]), y1: m.t, y2: H - m.b,
+        stroke: "var(--hair)", "stroke-width": 1, "stroke-dasharray": "2 4" }));
+    }
+    const fin = [];
+    const principal = ser[0][0];
+    for (const [k, , color, dash] of ser.slice().reverse()) {  // las referencias, debajo
+      let d = "", pen = false, ult = null, pri = null;
+      pts.forEach((p, i) => {
+        const v = p.v[k];
+        if (v == null) { pen = false; return; }
+        d += (pen ? "L" : "M") + X(P[i]).toFixed(1) + "," + Y(v).toFixed(1); pen = true; ult = i; pri = pri == null ? i : pri;
+      });
+      if (k === principal && pri != null && ult != null) {  // la línea principal (tu bolsa, principales o cripto), con un velo suave hasta el 0
+        const area = sv("path", { d: d + "L" + X(P[ult]).toFixed(1) + "," + Y(0).toFixed(1) + "L" + X(P[pri]).toFixed(1) + "," + Y(0).toFixed(1) + "Z",
+          fill: color, "fill-opacity": 0.07, stroke: "none" });
+        svg.appendChild(area);
+      }
+      // 15-12: todas del mismo grosor y finas («la veo demasiado gruesa»); la principal va encima
+      const at = { d, fill: "none", stroke: color, "stroke-width": 1.25, "stroke-linejoin": "round", "stroke-linecap": "round" };
+      if (dash) at["stroke-dasharray"] = dash;
+      svg.appendChild(sv("path", at));
+      if (ult != null) fin.push({ color, v: pts[ult].v[k], xx: X(P[ult]), yy: Y(pts[ult].v[k]) });
+    }
+    // etiquetas al final de cada línea, separadas para que no se pisen
+    const lab = fin.map((f) => Object.assign({ ly: f.yy }, f)).sort((a, b) => a.ly - b.ly), gap = 13;
+    for (let i = 1; i < lab.length; i++) if (lab[i].ly - lab[i - 1].ly < gap) lab[i].ly = lab[i - 1].ly + gap;
+    const sobra = lab.length ? lab[lab.length - 1].ly - (H - m.b + 2) : 0;
+    if (sobra > 0) {
+      for (const l of lab) l.ly -= sobra;
+      for (let i = lab.length - 2; i >= 0; i--) if (lab[i + 1].ly - lab[i].ly < gap) lab[i].ly = lab[i + 1].ly - gap;
+    }
+    const lx = W - m.r + 12;
+    for (const l of lab) {
+      svg.appendChild(sv("line", { x1: l.xx + 4, y1: l.yy, x2: lx - 3, y2: l.ly, stroke: l.color, "stroke-width": 1.2 }));
+      svg.appendChild(sv("circle", { cx: l.xx, cy: l.yy, r: 3.5, fill: l.color, stroke: "var(--bg)", "stroke-width": 2 }));
+      const t = sv("text", { x: lx, y: l.ly + 4, "font-size": 11, "font-weight": 600, fill: l.color.replace("--s", "--t").replace("--ref", "--tref") });
+      t.textContent = pc(l.v);
+      svg.appendChild(t);
+    }
+    const nombres = ser.map(([k, nom]) => nom + " " + pc(pts[pts.length - 1].v[k])).join(", ");
+    svg.setAttribute("aria-label", "Cambio en el periodo: " + nombres);
+    // lectura al pasar el dedo o el ratón
+    const cruz = sv("line", { y1: m.t, y2: H - m.b, stroke: "var(--ink3)", "stroke-width": 1, visibility: "hidden" });
+    svg.appendChild(cruz);
+    const marcas = ser.map(([, , color]) => { const ci = sv("circle", { r: 4, fill: color, stroke: "var(--bg)", "stroke-width": 2, visibility: "hidden" }); svg.appendChild(ci); return ci; });
+    svg.appendChild(sv("rect", { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent" }));
+    const tip = el("div", { class: "tip", role: "status" });
+    cont.append(svg, tip);
+    const xs = P.map((x) => X(x));
+    let actual = pts.length - 1;
+    function cercano(ev) {
+      const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * (W / r.width);
+      let a = 0, b = xs.length - 1;
+      while (b - a > 1) { const h = (a + b) >> 1; if (xs[h] < px) a = h; else b = h; }
+      return Math.abs(xs[a] - px) <= Math.abs(xs[b] - px) ? a : b;
+    }
+    function muestra(i) {
+      actual = i; g.activo = true; g.toque = Date.now();
+      const xx = xs[i];
+      cruz.setAttribute("x1", xx); cruz.setAttribute("x2", xx); cruz.setAttribute("visibility", "visible");
+      tip.textContent = "";
+      tip.appendChild(el("div", { class: "f" }, dia(pts[i].t) + ", " + hhmm(pts[i].t)));
+      ser.forEach(([k, nom, color, dash], si) => {
+        const v = pts[i].v[k];
+        if (v == null) { marcas[si].setAttribute("visibility", "hidden"); return; }
+        marcas[si].setAttribute("cx", xx); marcas[si].setAttribute("cy", Y(v)); marcas[si].setAttribute("visibility", "visible");
+        const row = el("div", { class: "row" });
+        row.appendChild(clave("", color, dash).firstChild);
+        row.appendChild(el("b", null, pc(v)));
+        row.appendChild(el("span", { class: "n" }, nom));
+        tip.appendChild(row);
+      });
+      tip.style.display = "block";
+      const tw = tip.offsetWidth, cw = cont.clientWidth, sx = xx * cw / W;
+      let left = sx + 14; if (left + tw > cw) left = sx - tw - 14; if (left < 0) left = 0;
+      tip.style.left = left + "px"; tip.style.top = "4px";
+    }
+    function oculta() { g.activo = false; cruz.setAttribute("visibility", "hidden"); marcas.forEach((p) => p.setAttribute("visibility", "hidden")); tip.style.display = "none"; }
+    svg.addEventListener("pointermove", (ev) => muestra(cercano(ev)));
+    svg.addEventListener("pointerdown", (ev) => muestra(cercano(ev)));
+    svg.addEventListener("pointerleave", (ev) => { if (ev.pointerType === "mouse") oculta(); });
+    svg.addEventListener("focus", () => muestra(actual));
+    svg.addEventListener("blur", oculta);
+    svg.addEventListener("keydown", (ev) => {
+      if (ev.key === "ArrowLeft") { muestra(Math.max(0, actual - 1)); ev.preventDefault(); }
+      if (ev.key === "ArrowRight") { muestra(Math.min(pts.length - 1, actual + 1)); ev.preventDefault(); }
+      if (ev.key === "Escape") oculta();
+    });
+  }
+
+  // ---- montaje
+  const izq = hazColumna({ col: "y", titulo: "En directo", defecto: "1d" });
+  const columnas = [izq];
+  $("panel").appendChild(izq.card);
+  necesita(izq); pinta(izq, true);
+
+  function llega() {
+    if (!ahora) return;
+    if (ahora.desde) izq.tail = { t: ahora.t, v: Object.assign({}, ahora.desde, { a: ahora.cierre ? 0 : 1 }) };  // regla 16
+    for (const c of columnas) { empuja(c); necesita(c); pinta(c, false); }
+  }
+  if (DB) {
+    const es = new EventSource(DB + "/vivo/ahora.json");
+    const recibe = (e, mezclar) => {
+      const msg = JSON.parse(e.data);
+      const partes = (msg.path || "/").split("/").filter(Boolean);
+      if (!partes.length) ahora = mezclar && ahora ? Object.assign(ahora, msg.data) : msg.data;
+      else {
+        ahora = ahora || {};
+        let o = ahora;
+        for (const p of partes.slice(0, -1)) { if (typeof o[p] !== "object" || o[p] === null) o[p] = {}; o = o[p]; }
+        o[partes[partes.length - 1]] = msg.data;
+      }
+      llega();
+    };
+    es.addEventListener("put", (e) => recibe(e, false));
+    es.addEventListener("patch", (e) => recibe(e, true));
+  }
+  setInterval(() => { for (const c of columnas) { necesita(c); estado(c); } }, 5000);
+  let to;
+  window.addEventListener("resize", () => { clearTimeout(to); to = setTimeout(() => { for (const c of columnas) pinta(c, true); }, 150); });
+  document.addEventListener("pointerdown", (ev) => {  // tocar fuera de un gráfico quita su lectura
+    for (const c of columnas) for (const g of c.graficos) if (g.activo && !g.cont.contains(ev.target)) { g.activo = false; pinta(c, true); }
+  });
+})();
+
+// Regla 12: se recarga sola cuando se publican datos nuevos (igual que el panel de minijuegos). version.json guarda la
+// hora en que se generaron los datos publicados; se mira cada minuto, también en segundo plano, y al volver a ella.
+// Sin version.json (vista local o privado.html), no hace nada.
+(() => {
+  const D = JSON.parse(document.getElementById("datos").textContent);
+  if (!D.generado || D.demo || !/^https?:$/.test(location.protocol)) return;
+  const mio = Date.parse(D.generado);
+  let ocupado = false;
+  // Mira también con la pestaña en segundo plano: así, al volver, ya está al día.
+  const mirar = async () => {
+    if (ocupado) return;
+    ocupado = true;
+    try {
+      const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store" });
+      if (r.ok) {
+        const v = await r.json();
+        // con ?v= para saltarse la copia guardada de la página (GitHub la guarda hasta 10 minutos)
+        if (v.generado && Date.parse(v.generado) > mio) location.replace(location.pathname + "?v=" + encodeURIComponent(v.generado));
+      }
+    } catch (e) {} finally { ocupado = false; }
+  };
+  setInterval(mirar, 60000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") mirar(); });
+  window.addEventListener("focus", mirar);
+  window.addEventListener("pageshow", mirar);   // móvil: al volver a una página guardada en memoria
+  window.addEventListener("online", mirar);
+})();
+</script>
+</body>
+</html>
