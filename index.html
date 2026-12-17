@@ -99,6 +99,11 @@ button { font-family: inherit; }
 .viz svg { display: block; overflow: visible; }
 .viz text { font-variant-numeric: tabular-nums; }
 .vfalta { font-size: 12.5px; color: var(--ink2); margin: 24px 0 0; }
+.vtip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px;
+  line-height: 1.35; padding: 6px 9px; border-radius: 6px; max-width: 240px; font-variant-numeric: tabular-nums; }
+.vtip b { font-weight: 600; }
+.contexto { max-width: 560px; margin-top: 20px; }
+.contexto .vfalta { margin-top: 0; }
 
 /* Gráficos */
 .graficos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; margin-top: 32px; }
@@ -214,7 +219,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
   </footer>
 </main>
 
-<script id="datos" type="application/json">{"inicio":"2026-12-13","desde_texto":"14-12-2026","fechas":["2026-12-13","2026-12-14","2026-12-15","2026-12-16"],"series":{"bolsa":[100.0,98.768,99.049,99.964],"principales":[100.0,98.634,99.438,100.225],"tickets":[100.0,99.708,96.75,98.919],"moonshots":[100.0,98.986,97.873,98.581],"ap_principales":[100.0,98.878,99.538,100.185],"ap_tickets":[100.0,99.972,99.684,99.895],"ap_moonshots":[100.0,99.918,99.827,99.885],"cripto":[100.0,92.232,95.633,98.953],"conjunto":[100.0,97.604,98.441,99.784],"nasdaq":[100.0,97.644,96.911,99.207],"sp500":[100.0,98.315,97.171,98.596]},"ts":["2026-12-14T16:12:40+01:00","2026-12-15T09:30:03+01:00","2026-12-16T09:30:03+01:00","2026-12-17T09:30:03+01:00"],"provisional":false,"base_texto":"tras el trasvase, 14-12 a las 16:12","actualizado":"17-12-2026 13:25","generado":"2026-12-17T13:25:57+01:00","foto_hora":"09:30","lectura_cripto":"2026-12-17","resumen":{"bolsa":{"inicio":-0.036000000000002697,"dia":0.9237851972256017,"mes":-0.036000000000002697,"desde":"2026-12-13"},"principales":{"inicio":0.22499999999998632,"dia":0.7914479374082184,"mes":0.22499999999998632,"desde":"2026-12-13"},"tickets":{"inicio":-1.0809999999999986,"dia":2.2418604651162743,"mes":-1.0809999999999986,"desde":"2026-12-13"},"moonshots":{"inicio":-1.4189999999999925,"dia":0.723386429352324,"mes":-1.4189999999999925,"desde":"2026-12-13"},"cripto":{"inicio":-1.046999999999998,"dia":3.4716049899093493,"mes":-1.046999999999998,"desde":"2026-12-13"},"conjunto":{"inicio":-0.21599999999999397,"dia":1.3642689529769214,"mes":-0.21599999999999397,"desde":"2026-12-13"},"nasdaq":{"inicio":-0.7930000000000104,"dia":2.3691840967485556,"mes":-0.7930000000000104,"desde":"2026-12-13"},"sp500":{"inicio":-1.4039999999999941,"dia":1.466486914820253,"mes":-1.4039999999999941,"desde":"2026-12-13"}},"pesos":{"bolsa":82.34873729855124,"cripto":17.651262701448758},"grupos":[{"id":"principales","nombre":"Principales","rend":{"inicio":0.22491674118869653,"dia":0.7913497350034104,"mes":0.22491674118869653,"desde":"2026-12-13"},"peso":82.35397173098447},{"id":"tickets","nombre":"Tickets","rend":{"inicio":-1.080772049544021,"dia":2.2423314715339426,"mes":-1.080772049544021,"desde":"2026-12-13"},"peso":9.626362712504433},{"id":"moonshots","nombre":"Moonshots","rend":{"inicio":-1.4190924501808033,"dia":0.7229193303797121,"mes":-1.4190924501808033,"desde":"2026-12-13"},"peso":8.019665556511102}],"redes":[],"euros":false,"vivo_db":"https://rendimiento-vivo-default-rtdb.europe-west1.firebasedatabase.app","demo":false}</script>
+<script id="datos" type="application/json">{"inicio":"2026-12-13","desde_texto":"14-12-2026","fechas":["2026-12-13","2026-12-14","2026-12-15","2026-12-16"],"series":{"bolsa":[100.0,98.768,99.049,99.964],"principales":[100.0,98.634,99.438,100.225],"tickets":[100.0,99.708,96.75,98.919],"moonshots":[100.0,98.986,97.873,98.581],"ap_principales":[100.0,98.878,99.538,100.185],"ap_tickets":[100.0,99.972,99.684,99.895],"ap_moonshots":[100.0,99.918,99.827,99.885],"cripto":[100.0,92.232,95.633,98.953],"conjunto":[100.0,97.604,98.441,99.784],"nasdaq":[100.0,97.644,96.911,99.207],"sp500":[100.0,98.315,97.171,98.596]},"ts":["2026-12-14T16:12:40+01:00","2026-12-15T09:30:03+01:00","2026-12-16T09:30:03+01:00","2026-12-17T09:30:03+01:00"],"provisional":false,"base_texto":"tras el trasvase, 14-12 a las 16:12","actualizado":"17-12-2026 13:30","generado":"2026-12-17T13:30:03+01:00","foto_hora":"09:30","lectura_cripto":"2026-12-17","resumen":{"bolsa":{"inicio":-0.036000000000002697,"dia":0.9237851972256017,"mes":-0.036000000000002697,"desde":"2026-12-13"},"principales":{"inicio":0.22499999999998632,"dia":0.7914479374082184,"mes":0.22499999999998632,"desde":"2026-12-13"},"tickets":{"inicio":-1.0809999999999986,"dia":2.2418604651162743,"mes":-1.0809999999999986,"desde":"2026-12-13"},"moonshots":{"inicio":-1.4189999999999925,"dia":0.723386429352324,"mes":-1.4189999999999925,"desde":"2026-12-13"},"cripto":{"inicio":-1.046999999999998,"dia":3.4716049899093493,"mes":-1.046999999999998,"desde":"2026-12-13"},"conjunto":{"inicio":-0.21599999999999397,"dia":1.3642689529769214,"mes":-0.21599999999999397,"desde":"2026-12-13"},"nasdaq":{"inicio":-0.7930000000000104,"dia":2.3691840967485556,"mes":-0.7930000000000104,"desde":"2026-12-13"},"sp500":{"inicio":-1.4039999999999941,"dia":1.466486914820253,"mes":-1.4039999999999941,"desde":"2026-12-13"}},"pesos":{"bolsa":82.34873729855124,"cripto":17.651262701448758},"grupos":[{"id":"principales","nombre":"Principales","rend":{"inicio":0.22491674118869653,"dia":0.7913497350034104,"mes":0.22491674118869653,"desde":"2026-12-13"},"peso":82.35397173098447},{"id":"tickets","nombre":"Tickets","rend":{"inicio":-1.080772049544021,"dia":2.2423314715339426,"mes":-1.080772049544021,"desde":"2026-12-13"},"peso":9.626362712504433},{"id":"moonshots","nombre":"Moonshots","rend":{"inicio":-1.4190924501808033,"dia":0.7229193303797121,"mes":-1.4190924501808033,"desde":"2026-12-13"},"peso":8.019665556511102}],"redes":[],"euros":false,"vivo_db":"https://rendimiento-vivo-default-rtdb.europe-west1.firebasedatabase.app","sesiones":["2026-12-14","2026-12-15","2026-12-16"],"demo":false}</script>
 <script>
 // Parte de abajo: fotos oficiales (y, solo en la página privada, grupos y empresas). Solo %, nunca empresas en la pública.
 (function () {
@@ -370,9 +375,47 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
   const APG = [["principales", "Principales", "var(--s1)"], ["tickets", "Tickets", "var(--s2)"],
     ["moonshots", "Moonshots", "var(--s3)"], ["otros", "Otros", "var(--ink3)"]];
   const APK = APG.map(([g]) => "ap_" + g);
+  const NICE = [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100];
+  const dec = (v) => v < 0.1 || (v * 10) % 1 ? 2 : v % 1 ? 1 : 0;  // decimales de un número redondo
 
   // Fotos oficiales de la cuenta (las de la página): % desde el inicio en su hora.
   const SER = D.series || {};
+  // visuales 3, 4 y 5 (regla 21 de rendimiento.py): el % de cada sesión, de dos fotos oficiales de sesión seguidas;
+  // una foto de fin de semana o de festivo no es sesión. La primera (el 14-12 desde las 16:12) es parcial.
+  const DSES = Array.isArray(D.sesiones) && D.sesiones.length ? new Set(D.sesiones) : null;
+  const esSesion = (f) => DSES ? DSES.has(f) : new Date(f + "T12:00:00Z").getUTCDay() % 6 !== 0;
+  const SES = (() => {
+    const out = [], f = D.fechas || [], n = f.length - (D.provisional ? 1 : 0);
+    let prev = 0;
+    for (let i = 1; i < n; i++) {
+      if (!esSesion(f[i])) continue;
+      const r = (k) => SER[k] && SER[k][i] != null && SER[k][prev] != null ? (SER[k][i] / SER[k][prev] - 1) * 100 : null;
+      out.push({ fecha: f[i], bolsa: r("bolsa"), nasdaq: r("nasdaq"), sp500: r("sp500"), parcial: prev === 0 });
+      prev = i;
+    }
+    return out;
+  })();
+  const FNYD = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" });  // AAAA-MM-DD en Nueva York
+  const diaF = (f) => { const d = new Date(f + "T12:00:00Z"); return ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"][d.getUTCDay()] + " " + d.getUTCDate() + " " + MESES[d.getUTCMonth()]; };
+
+  // el cuadro de las visuales nuevas: una pastilla oscura; en táctil se queda hasta tocar fuera
+  const vtip = el("div", { class: "vtip", role: "status" });
+  vtip.hidden = true;
+  document.body.appendChild(vtip);
+  function verTip(ev, titulo, valor) {
+    vtip.textContent = "";
+    vtip.append(el("b", null, titulo));
+    if (valor) vtip.append(el("br"), valor);
+    vtip.hidden = false;
+    const w = vtip.offsetWidth, h = vtip.offsetHeight;
+    vtip.style.left = Math.max(6, Math.min(ev.clientX + 12, innerWidth - w - 8)) + "px";
+    vtip.style.top = (ev.clientY + 16 + h > innerHeight ? ev.clientY - h - 10 : ev.clientY + 16) + "px";
+  }
+  function conTip(nodo, titulo, valor) {
+    for (const t of ["pointerenter", "pointermove", "pointerdown"]) nodo.addEventListener(t, (e) => verTip(e, titulo, valor));
+    nodo.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") vtip.hidden = true; });
+  }
+  document.addEventListener("pointerdown", (e) => { if (!(e.target.closest && e.target.closest(".viz svg"))) vtip.hidden = true; });
   const oficiales = (D.ts || []).map((ts, i) => {
     if (!ts) return null;
     const v = {};
@@ -416,6 +459,9 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
       per.appendChild(b); c.botones[p] = b;
     }
     fila.append(hero, per);
+    c.ctx = el("div", { class: "viz contexto" });  // visual 3: la sesión de hoy en contexto (solo en 1D)
+    c.ctx.addEventListener("pointerenter", () => { c.ctxEncima = true; });
+    c.ctx.addEventListener("pointerleave", () => { c.ctxEncima = false; });
     // debajo del número: los tres grupos de la bolsa y sus referencias (la cripto va aparte, más abajo)
     const filas = el("div", { class: "desglose" });
     c.celdas = {};
@@ -472,7 +518,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
     const contC = el("div", { class: "chart" });
     cs.append(ci, contC);
     c.graficos.push({ defs: G3, cont: contC, activo: false, toque: 0, id: "g2", bajo: true });
-    panel.append(fila, filas, graf, c.nota, cs);
+    panel.append(fila, c.ctx, filas, graf, c.nota, cs);
     c.card = panel;
     return c;
   }
@@ -586,6 +632,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
       if (!ce.f.hidden) pon(c, ce.v, u[k], k, !forzar);
     }
     if (forzar || !c.apEncima) aportes(c, sr);  // nunca con el dedo o el ratón encima
+    if (forzar || !c.ctxEncima) contexto(c, sr);
     for (const g of c.graficos) {
       if (g.activo && Date.now() - g.toque < 8000 && !forzar) continue;
       g.activo = false;
@@ -652,6 +699,57 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
       txt({ x: W, y: y + 4, "text-anchor": "end", "font-size": 12, "font-weight": f.tot ? 600 : 500,
         fill: f.v >= 0.005 ? "var(--up)" : f.v <= -0.005 ? "var(--down)" : "var(--ink2)" },
         f.tot ? pc(f.v) : signo(f.v) + num(Math.abs(f.v), 2) + " puntos");
+    });
+    cont.appendChild(svg);
+  }
+
+  // ---- visual 3 (17-12): la sesión de hoy en contexto, solo en 1D. Hoy: el valor 1D (en directo o el cierre); las
+  // pasadas: las sesiones completas anteriores (de las fotos oficiales). Con 10 sesiones completas.
+  function contexto(c, sr) {
+    const cont = c.ctx;
+    cont.textContent = "";
+    cont.hidden = c.periodo !== "1d";
+    if (cont.hidden || sr.pts.length < 2) return;
+    const u = sr.pts[sr.pts.length - 1].v;
+    const hoy = ahora ? FNYD.format(new Date(ahora.cierre ? ahora.cierre.t : Date.now())) : SES.length ? SES[SES.length - 1].fecha : "";
+    const completas = SES.filter((s) => !s.parcial), pasadas = completas.filter((s) => s.fecha < hoy);
+    if (pasadas.length < 10 || u.bolsa == null) {
+      cont.appendChild(el("p", { class: "vfalta" }, "Hoy frente a las sesiones pasadas: disponible con 10 sesiones. Van " + completas.length + "."));
+      return;
+    }
+    dibujaContexto(cont, [["bolsa", "Tu bolsa", "var(--s1)"], ["nasdaq", "Nasdaq-100", "var(--ref)"]].filter(([k]) => u[k] != null)
+      .map(([k, nom, color]) => ({ nom, color, hoy: u[k], pas: pasadas.filter((s) => s[k] != null).map((s) => [s.fecha, s[k]]) })));
+  }
+
+  function dibujaContexto(cont, filas) {
+    const W = Math.max(260, Math.floor(cont.clientWidth) || 520), lab = 18, rh = 26, gap = 8, bloque = lab + rh + gap;
+    const H = filas.length * bloque + 12, fondo = filas.length * bloque - gap;
+    const mx = Math.max(0.05, ...filas.flatMap((f) => f.pas.map((p) => Math.abs(p[1])).concat([Math.abs(f.hoy)])));
+    const M = NICE.find((n) => n >= mx) || Math.ceil(mx), X = (v) => 8 + (W - 16) * (Math.max(-M, Math.min(M, v)) + M) / (2 * M);
+    const frase = (f) => [f.nom + " · hoy ", pc(f.hoy), ", mejor que " + f.pas.filter((p) => p[1] < f.hoy).length + " de " + f.pas.length + " sesiones"];
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": filas.map((f) => frase(f).join("")).join(". ") + "." });
+    const txt = (at, t) => { const e = sv("text", at); e.textContent = t; svg.appendChild(e); return e; };
+    svg.appendChild(sv("line", { x1: X(0), x2: X(0), y1: lab, y2: fondo, stroke: "var(--eje)", "stroke-width": 1 }));
+    for (const v of [-M, 0, M]) txt({ x: X(v), y: fondo + 12, "text-anchor": v < 0 ? "start" : v > 0 ? "end" : "middle", "font-size": 11, fill: "var(--ink2)" },
+      v ? signo(v, dec(M)) + num(M, dec(M)) + " %" : "0");
+    filas.forEach((f, fi) => {
+      const top = fi * bloque + lab, cy = top + rh / 2, [a, v, b] = frase(f);
+      const t = txt({ x: 0, y: top - 5, "font-size": 12, fill: "var(--ink)" }, "");
+      const ts = (s, at) => { const e = sv("tspan", at || {}); e.textContent = s; t.appendChild(e); };
+      ts(a); ts(v, { "font-weight": 600, fill: f.hoy >= 0.005 ? "var(--up)" : f.hoy <= -0.005 ? "var(--down)" : "var(--ink)" }); ts(b, { fill: "var(--ink2)" });
+      svg.appendChild(sv("line", { x1: 8, x2: W - 8, y1: cy, y2: cy, stroke: "var(--hair)", "stroke-width": 1 }));
+      f.pas.forEach(([fe, x], i) => {  // desplazamiento vertical fijo por sesión: los puntos no saltan al redibujar
+        const yy = cy + (((i * 7919) % 11) - 5);
+        svg.appendChild(sv("circle", { cx: X(x), cy: yy, r: 3, fill: f.color, "fill-opacity": 0.3 }));
+        const h = sv("circle", { cx: X(x), cy: yy, r: 7, fill: "transparent" });
+        conTip(h, diaF(fe), f.nom + " " + pc(x));
+        svg.appendChild(h);
+      });
+      const o = f.pas.map((p) => p[1]).sort((p, q) => p - q), n = o.length, med = n % 2 ? o[(n - 1) / 2] : (o[n / 2 - 1] + o[n / 2]) / 2;
+      svg.appendChild(sv("line", { x1: X(med), x2: X(med), y1: cy - 9, y2: cy + 9, stroke: "var(--ink2)", "stroke-width": 1.5 }));
+      const hoyP = sv("circle", { cx: X(f.hoy), cy, r: 6, fill: f.color, stroke: "var(--bg)", "stroke-width": 2 });
+      conTip(hoyP, "Hoy", f.nom + " " + pc(f.hoy) + " · mediana " + pc(med));
+      svg.appendChild(hoyP);
     });
     cont.appendChild(svg);
   }
@@ -838,7 +936,6 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
 
   // ---- visual 2 (17-12): tira de ventaja. Tu bolsa − índice en cada punto del gráfico de arriba, en puntos, con sus
   // mismas x. Tres tonos que se superponen (cuanto más lejos del 0, más oscuro); verde por delante y rojo por detrás.
-  const NICE = [0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100];
   function tira(g, pts, xs, W, m, muestra, cercano, oculta) {
     const filas = [["nasdaq", "vs Nasdaq-100", "del Nasdaq-100"], ["sp500", "vs S&P 500", "del S&P 500"]]
       .map(([k, nom, del]) => [nom, pts.map((p) => p.v.bolsa != null && p.v[k] != null ? p.v.bolsa - p.v[k] : null), del])
@@ -878,7 +975,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
     txt({ x: x0, y: ly + 10, "font-size": 11, fill: "var(--ink2)" }, "por detrás");
     [3, 2, 1].forEach((k, i) => svg.appendChild(sv("rect", { x: x0 + 56 + i * 13, y: ly + 1, width: 11, height: 10, rx: 2, fill: "var(--down)", "fill-opacity": op(k) })));
     [1, 2, 3].forEach((k, i) => svg.appendChild(sv("rect", { x: x0 + 97 + i * 13, y: ly + 1, width: 11, height: 10, rx: 2, fill: "var(--up)", "fill-opacity": op(k) })));
-    const cada = "cada tono, " + num(banda, banda < 0.1 ? 2 : banda % 1 ? (banda * 10) % 1 ? 2 : 1 : 0) + (banda === 1 ? " punto" : " puntos");
+    const cada = "cada tono, " + num(banda, dec(banda)) + (banda === 1 ? " punto" : " puntos");
     txt({ x: x0 + 140, y: ly + 10, "font-size": 11, fill: "var(--ink2)" }, estrecho ? "por delante" : "por delante · " + cada);
     if (estrecho) txt({ x: x0, y: ly + 26, "font-size": 11, fill: "var(--ink2)" }, cada);
     // el cursor del gráfico de arriba sigue sobre la tira; tocar la tira mueve el mismo cursor
