@@ -104,6 +104,12 @@ button { font-family: inherit; }
 .vtip b { font-weight: 600; }
 .contexto { max-width: 560px; margin-top: 20px; }
 .contexto .vfalta { margin-top: 0; }
+.calendario { margin-top: 48px; }
+.calcab { display: flex; justify-content: space-between; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
+.calcab .gtit { margin: 0; }
+.calseg button { font-size: 12px; min-height: 30px; padding: 5px 11px; }
+.calscroll { overflow-x: auto; }
+.calendario .vfrase { margin-top: 14px; }
 
 /* Gráficos */
 .graficos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; margin-top: 32px; }
@@ -219,7 +225,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
   </footer>
 </main>
 
-<script id="datos" type="application/json">{"inicio":"2026-12-13","desde_texto":"14-12-2026","fechas":["2026-12-13","2026-12-14","2026-12-15","2026-12-16"],"series":{"bolsa":[100.0,98.768,99.049,99.964],"principales":[100.0,98.634,99.438,100.225],"tickets":[100.0,99.708,96.75,98.919],"moonshots":[100.0,98.986,97.873,98.581],"ap_principales":[100.0,98.878,99.538,100.185],"ap_tickets":[100.0,99.972,99.684,99.895],"ap_moonshots":[100.0,99.918,99.827,99.885],"cripto":[100.0,92.232,95.633,98.953],"conjunto":[100.0,97.604,98.441,99.784],"nasdaq":[100.0,97.644,96.911,99.207],"sp500":[100.0,98.315,97.171,98.596]},"ts":["2026-12-14T16:12:40+01:00","2026-12-15T09:30:03+01:00","2026-12-16T09:30:03+01:00","2026-12-17T09:30:03+01:00"],"provisional":false,"base_texto":"tras el trasvase, 14-12 a las 16:12","actualizado":"17-12-2026 13:30","generado":"2026-12-17T13:30:03+01:00","foto_hora":"09:30","lectura_cripto":"2026-12-17","resumen":{"bolsa":{"inicio":-0.036000000000002697,"dia":0.9237851972256017,"mes":-0.036000000000002697,"desde":"2026-12-13"},"principales":{"inicio":0.22499999999998632,"dia":0.7914479374082184,"mes":0.22499999999998632,"desde":"2026-12-13"},"tickets":{"inicio":-1.0809999999999986,"dia":2.2418604651162743,"mes":-1.0809999999999986,"desde":"2026-12-13"},"moonshots":{"inicio":-1.4189999999999925,"dia":0.723386429352324,"mes":-1.4189999999999925,"desde":"2026-12-13"},"cripto":{"inicio":-1.046999999999998,"dia":3.4716049899093493,"mes":-1.046999999999998,"desde":"2026-12-13"},"conjunto":{"inicio":-0.21599999999999397,"dia":1.3642689529769214,"mes":-0.21599999999999397,"desde":"2026-12-13"},"nasdaq":{"inicio":-0.7930000000000104,"dia":2.3691840967485556,"mes":-0.7930000000000104,"desde":"2026-12-13"},"sp500":{"inicio":-1.4039999999999941,"dia":1.466486914820253,"mes":-1.4039999999999941,"desde":"2026-12-13"}},"pesos":{"bolsa":82.34873729855124,"cripto":17.651262701448758},"grupos":[{"id":"principales","nombre":"Principales","rend":{"inicio":0.22491674118869653,"dia":0.7913497350034104,"mes":0.22491674118869653,"desde":"2026-12-13"},"peso":82.35397173098447},{"id":"tickets","nombre":"Tickets","rend":{"inicio":-1.080772049544021,"dia":2.2423314715339426,"mes":-1.080772049544021,"desde":"2026-12-13"},"peso":9.626362712504433},{"id":"moonshots","nombre":"Moonshots","rend":{"inicio":-1.4190924501808033,"dia":0.7229193303797121,"mes":-1.4190924501808033,"desde":"2026-12-13"},"peso":8.019665556511102}],"redes":[],"euros":false,"vivo_db":"https://rendimiento-vivo-default-rtdb.europe-west1.firebasedatabase.app","sesiones":["2026-12-14","2026-12-15","2026-12-16"],"demo":false}</script>
+<script id="datos" type="application/json">{"inicio":"2026-12-13","desde_texto":"14-12-2026","fechas":["2026-12-13","2026-12-14","2026-12-15","2026-12-16"],"series":{"bolsa":[100.0,98.768,99.049,99.964],"principales":[100.0,98.634,99.438,100.225],"tickets":[100.0,99.708,96.75,98.919],"moonshots":[100.0,98.986,97.873,98.581],"ap_principales":[100.0,98.878,99.538,100.185],"ap_tickets":[100.0,99.972,99.684,99.895],"ap_moonshots":[100.0,99.918,99.827,99.885],"cripto":[100.0,92.232,95.633,98.953],"conjunto":[100.0,97.604,98.441,99.784],"nasdaq":[100.0,97.644,96.911,99.207],"sp500":[100.0,98.315,97.171,98.596]},"ts":["2026-12-14T16:12:40+01:00","2026-12-15T09:30:03+01:00","2026-12-16T09:30:03+01:00","2026-12-17T09:30:03+01:00"],"provisional":false,"base_texto":"tras el trasvase, 14-12 a las 16:12","actualizado":"17-12-2026 13:34","generado":"2026-12-17T13:34:57+01:00","foto_hora":"09:30","lectura_cripto":"2026-12-17","resumen":{"bolsa":{"inicio":-0.036000000000002697,"dia":0.9237851972256017,"mes":-0.036000000000002697,"desde":"2026-12-13"},"principales":{"inicio":0.22499999999998632,"dia":0.7914479374082184,"mes":0.22499999999998632,"desde":"2026-12-13"},"tickets":{"inicio":-1.0809999999999986,"dia":2.2418604651162743,"mes":-1.0809999999999986,"desde":"2026-12-13"},"moonshots":{"inicio":-1.4189999999999925,"dia":0.723386429352324,"mes":-1.4189999999999925,"desde":"2026-12-13"},"cripto":{"inicio":-1.046999999999998,"dia":3.4716049899093493,"mes":-1.046999999999998,"desde":"2026-12-13"},"conjunto":{"inicio":-0.21599999999999397,"dia":1.3642689529769214,"mes":-0.21599999999999397,"desde":"2026-12-13"},"nasdaq":{"inicio":-0.7930000000000104,"dia":2.3691840967485556,"mes":-0.7930000000000104,"desde":"2026-12-13"},"sp500":{"inicio":-1.4039999999999941,"dia":1.466486914820253,"mes":-1.4039999999999941,"desde":"2026-12-13"}},"pesos":{"bolsa":82.34873729855124,"cripto":17.651262701448758},"grupos":[{"id":"principales","nombre":"Principales","rend":{"inicio":0.22491674118869653,"dia":0.7913497350034104,"mes":0.22491674118869653,"desde":"2026-12-13"},"peso":82.35397173098447},{"id":"tickets","nombre":"Tickets","rend":{"inicio":-1.080772049544021,"dia":2.2423314715339426,"mes":-1.080772049544021,"desde":"2026-12-13"},"peso":9.626362712504433},{"id":"moonshots","nombre":"Moonshots","rend":{"inicio":-1.4190924501808033,"dia":0.7229193303797121,"mes":-1.4190924501808033,"desde":"2026-12-13"},"peso":8.019665556511102}],"redes":[],"euros":false,"vivo_db":"https://rendimiento-vivo-default-rtdb.europe-west1.firebasedatabase.app","sesiones":["2026-12-14","2026-12-15","2026-12-16"],"cierres":{"2026-12-14":{"bolsa":-1.517,"nasdaq":-2.392,"sp500":-1.722},"2026-12-15":{"bolsa":-2.11,"nasdaq":-3.413,"sp500":-3.178},"2026-12-16":{"bolsa":-0.485,"nasdaq":-0.577,"sp500":-1.195}},"demo":false}</script>
 <script>
 // Parte de abajo: fotos oficiales (y, solo en la página privada, grupos y empresas). Solo %, nunca empresas en la pública.
 (function () {
@@ -380,11 +386,23 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
 
   // Fotos oficiales de la cuenta (las de la página): % desde el inicio en su hora.
   const SER = D.series || {};
-  // visuales 3, 4 y 5 (regla 21 de rendimiento.py): el % de cada sesión, de dos fotos oficiales de sesión seguidas;
-  // una foto de fin de semana o de festivo no es sesión. La primera (el 14-12 desde las 16:12) es parcial.
+  // visuales 3, 4 y 5 (regla 21 de rendimiento.py): el % de cada sesión, de cierre a cierre (como el 1D), con los
+  // cierres que guarda el directo. Un día de sesión sin cierre guardado sale «sin dato», y el siguiente también. La
+  // primera (el 14-12 desde las 16:12) es parcial. Sin cierres (la vista de prueba), de dos fotos de sesión seguidas.
   const DSES = Array.isArray(D.sesiones) && D.sesiones.length ? new Set(D.sesiones) : null;
   const esSesion = (f) => DSES ? DSES.has(f) : new Date(f + "T12:00:00Z").getUTCDay() % 6 !== 0;
-  const SES = (() => {
+  const CIE = D.cierres && Object.keys(D.cierres).length ? D.cierres : null;
+  const SES = CIE ? (() => {
+    const out = [], dias = [...new Set((DSES ? [...DSES] : []).concat(Object.keys(CIE)))].sort();
+    let prev = { bolsa: 0, nasdaq: 0, sp500: 0 };  // la base del inicio
+    dias.forEach((d, i) => {
+      const c = CIE[d], p = prev;
+      const r = (k) => c && p && c[k] != null && p[k] != null ? ((100 + c[k]) / (100 + p[k]) - 1) * 100 : null;
+      out.push({ fecha: d, bolsa: r("bolsa"), nasdaq: r("nasdaq"), sp500: r("sp500"), parcial: i === 0, sinDato: !c || !p });
+      prev = c || null;
+    });
+    return out;
+  })() : (() => {
     const out = [], f = D.fechas || [], n = f.length - (D.provisional ? 1 : 0);
     let prev = 0;
     for (let i = 1; i < n; i++) {
@@ -519,6 +537,27 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
     cs.append(ci, contC);
     c.graficos.push({ defs: G3, cont: contC, activo: false, toque: 0, id: "g2", bajo: true });
     panel.append(fila, c.ctx, filas, graf, c.nota, cs);
+    // visual 4: el calendario de sesiones, siempre a la vista, encima de la tabla de fotos oficiales
+    const cal = el("section", { class: "calendario", "aria-label": "Calendario de sesiones" }), calCab = el("div", { class: "calcab" });
+    const calSeg = el("div", { class: "seg calseg", role: "group", "aria-label": "Qué se colorea" });
+    c.calModo = "bolsa"; c.calBot = {};
+    for (const [m, nom] of [["bolsa", "Tu bolsa"], ["nasdaq", "vs Nasdaq-100"], ["sp500", "vs S&P 500"]]) {
+      const b = el("button", { type: "button", "aria-pressed": String(m === c.calModo) }, nom);
+      b.addEventListener("click", () => {
+        c.calModo = m;
+        for (const q in c.calBot) c.calBot[q].setAttribute("aria-pressed", String(q === m));
+        calendario(c);
+      });
+      calSeg.appendChild(b); c.calBot[m] = b;
+    }
+    calCab.append(el("p", { class: "gtit" }, "Sesiones"), calSeg);
+    c.calFrase = el("p", { class: "vfrase" });
+    c.calSc = el("div", { class: "viz calscroll" });
+    c.calSc.addEventListener("scroll", () => { c.calMovido = c.calSc.scrollLeft < c.calSc.scrollWidth - c.calSc.clientWidth - 4; });
+    c.calSc.addEventListener("pointerenter", () => { c.calEncima = true; });
+    c.calSc.addEventListener("pointerleave", () => { c.calEncima = false; });
+    cal.append(calCab, c.calFrase, c.calSc);
+    $("datos-tabla").before(cal);
     c.card = panel;
     return c;
   }
@@ -633,6 +672,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
     }
     if (forzar || !c.apEncima) aportes(c, sr);  // nunca con el dedo o el ratón encima
     if (forzar || !c.ctxEncima) contexto(c, sr);
+    if (forzar || !c.calEncima) calendario(c);
     for (const g of c.graficos) {
       if (g.activo && Date.now() - g.toque < 8000 && !forzar) continue;
       g.activo = false;
@@ -712,7 +752,7 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
     if (cont.hidden || sr.pts.length < 2) return;
     const u = sr.pts[sr.pts.length - 1].v;
     const hoy = ahora ? FNYD.format(new Date(ahora.cierre ? ahora.cierre.t : Date.now())) : SES.length ? SES[SES.length - 1].fecha : "";
-    const completas = SES.filter((s) => !s.parcial), pasadas = completas.filter((s) => s.fecha < hoy);
+    const completas = SES.filter((s) => !s.parcial && !s.sinDato && s.bolsa != null), pasadas = completas.filter((s) => s.fecha < hoy);
     if (pasadas.length < 10 || u.bolsa == null) {
       cont.appendChild(el("p", { class: "vfalta" }, "Hoy frente a las sesiones pasadas: disponible con 10 sesiones. Van " + completas.length + "."));
       return;
@@ -752,6 +792,70 @@ footer ul { padding-left: 16px; margin: 6px 0 10px; }
       svg.appendChild(hoyP);
     });
     cont.appendChild(svg);
+  }
+
+  // ---- visual 4 (17-12): calendario de sesiones. Una columna por semana, de lunes a viernes; color por tramos fijos
+  // (gris por debajo de 0,1; luego tres verdes o rojos, con cortes en 0,5 y 1,5), para que un tono diga siempre lo mismo.
+  const CAL = [0.1, 0.5, 1.5];
+  const calColor = (v) => {
+    const a = Math.abs(v);
+    return a < CAL[0] ? ["var(--eje)", 1] : [v > 0 ? "var(--up)" : "var(--down)", a < CAL[1] ? 0.3 : a < CAL[2] ? 0.62 : 1];
+  };
+  function sesionesCal() {  // las de las fotos y, si aún no está, la de hoy (abierta, o cerrada antes de su foto)
+    const out = SES.filter((s) => !(s.sinDato && ahora && s.fecha === FNYD.format(new Date(ahora.cierre ? ahora.cierre.t : Date.now()))));
+    if (ahora && ahora.desde && ahora.ref_desde) {
+      const hoy = FNYD.format(new Date(ahora.cierre ? ahora.cierre.t : Date.now()));
+      if (!out.some((s) => s.fecha === hoy) && (!out.length || hoy > out[out.length - 1].fecha)) {
+        const r = (k) => ahora.desde[k] != null && ahora.ref_desde[k] != null ? ((100 + ahora.desde[k]) / (100 + ahora.ref_desde[k]) - 1) * 100 : null;
+        out.push({ fecha: hoy, bolsa: r("bolsa"), nasdaq: r("nasdaq"), sp500: r("sp500"), parcial: !out.length, abierta: !ahora.cierre });
+      }
+    }
+    return out;
+  }
+  function calendario(c) {
+    const ses = sesionesCal(), modo = c.calModo, sc = c.calSc, f = c.calFrase;
+    const val = (s) => modo === "bolsa" ? s.bolsa : s.bolsa != null && s[modo] != null ? s.bolsa - s[modo] : null;
+    const unidad = modo === "bolsa" ? " %" : " puntos", nomModo = { bolsa: "Tu bolsa", nasdaq: "vs Nasdaq-100", sp500: "vs S&P 500" }[modo];
+    f.textContent = ""; sc.textContent = "";
+    const cerradas = ses.filter((s) => !s.abierta && s.bolsa != null), n = cerradas.length;
+    if (!n && !ses.length) { sc.appendChild(el("p", { class: "vfalta" }, "Aún no hay sesiones.")); return; }
+    f.append("Sesiones en verde: ", el("b", null, cerradas.filter((s) => s.bolsa >= CAL[0]).length + " de " + n),
+      " · Por delante del Nasdaq-100: ", el("b", null, cerradas.filter((s) => s.nasdaq != null && s.bolsa - s.nasdaq > 0).length + " de " + n));
+    const cel = 16, ox = 22, oy = 20, DIAMS = 864e5, utc = (x) => Date.parse(x + "T00:00:00Z");
+    const lunes = utc(ses[0].fecha) - ((new Date(utc(ses[0].fecha)).getUTCDay() + 6) % 7) * DIAMS;
+    const ult = [ses[ses.length - 1].fecha, FNYD.format(new Date())].sort()[1];
+    const col = (x) => Math.floor((utc(x) - lunes) / (7 * DIAMS)), semanas = col(ult) + 1;
+    const W = Math.max(300, ox + semanas * cel + 8), H = oy + 5 * cel + 34;
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img",
+      "aria-label": "Calendario de sesiones (" + nomModo + "): " + f.textContent });
+    const txt = (at, t) => { const e = sv("text", Object.assign({ "font-size": 11, fill: "var(--ink2)" }, at)); e.textContent = t; svg.appendChild(e); };
+    ["L", "M", "X", "J", "V"].forEach((t, i) => txt({ x: 0, y: oy + i * cel + 11 }, t));
+    let mes = -1;
+    for (let s = 0; s < semanas; s++) {
+      const d = new Date(lunes + s * 7 * DIAMS);
+      if (d.getUTCMonth() !== mes) { mes = d.getUTCMonth(); txt({ x: ox + s * cel, y: 11 }, MESES[mes]); }
+      for (let r = 0; r < 5; r++) svg.appendChild(sv("rect", { x: ox + s * cel + 0.5, y: oy + r * cel + 0.5, width: cel - 3, height: cel - 3, rx: 2.5,
+        fill: "none", stroke: "var(--hair)", "stroke-width": 1 }));  // festivo, sin sesión o aún por venir
+    }
+    for (const s of ses) {
+      const v = val(s), d = new Date(utc(s.fecha)), r = (d.getUTCDay() + 6) % 7;
+      if (r > 4) continue;
+      const [fill, op] = v == null ? ["transparent", 1] : calColor(v);  // sin dato: solo el borde de los huecos
+      const q = sv("rect", { x: ox + col(s.fecha) * cel, y: oy + r * cel, width: cel - 2, height: cel - 2, rx: 2.5, fill, "fill-opacity": op });
+      if (s.abierta) { q.setAttribute("stroke", "var(--ink)"); q.setAttribute("stroke-width", 1); q.setAttribute("stroke-dasharray", "2 2"); }
+      conTip(q, diaF(s.fecha) + (s.parcial ? " · parcial" : s.abierta ? " · sesión abierta" : ""),
+        s.sinDato ? "Sin dato: no se guardó el cierre" : nomModo + " " + (v == null ? "—" : signo(v) + num(Math.abs(v), 2) + unidad));
+      svg.appendChild(q);
+    }
+    const ly = oy + 5 * cel + 10;  // leyenda: los siete tonos y sus cortes
+    [[-2, "−1,5"], [-1, "−0,5"], [-0.3, ""], [0, "0"], [0.3, ""], [1, "+0,5"], [2, "+1,5"]].forEach(([v, t], i) => {
+      const [fill, op] = calColor(v);
+      svg.appendChild(sv("rect", { x: ox + i * 30, y: ly, width: 28, height: 8, rx: 2, fill, "fill-opacity": op }));
+      if (t) txt({ x: ox + i * 30 + (v < 0 ? 29 : v > 0 ? -1 : 14), y: ly + 20, "text-anchor": "middle" }, t);
+    });
+    txt({ x: ox + 7 * 30 + 4, y: ly + 8 }, unidad.trim());
+    sc.appendChild(svg);
+    if (!c.calMovido) sc.scrollLeft = sc.scrollWidth;  // arranca al final (lo más reciente), salvo si se ha movido
   }
 
   function estado(c) {
